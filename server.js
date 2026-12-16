@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
 app.get('/download', (req, res) => {
-  res.redirect('https://github.com/qlsaybheba1-dev/soulchat-app/releases/download/v2.0.0/SoulChat.apk');
+  res.download(path.join(__dirname, 'public', 'SoulChat.apk'), 'SoulChat.apk');
 });
 
 
