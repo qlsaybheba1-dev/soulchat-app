@@ -15,6 +15,18 @@ app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 const crypto = require('crypto');
 const accounts = new Map();
 
+function genUid() {
+  return String(Math.floor(50000000 + Math.random() * 49999999));
+}
+function findAccountByKeyOrUid(q) {
+  const clean = String(q || '').trim().toLowerCase();
+  if (accounts.has(clean)) return accounts.get(clean);
+  for (const acc of accounts.values()) {
+    if (String(acc.uid) === clean) return acc;
+  }
+  return null;
+}
+
 function hashPass(pw) {
   return crypto.createHash('sha256').update(String(pw)).digest('hex');
 }
@@ -32,13 +44,15 @@ app.post('/api/auth/register', (req, res) => {
     contact: key,
     name: String(name || 'مستخدم').trim().slice(0, 32),
     passwordHash: hashPass(password),
+    uid: genUid(),
+    verified: false,
     avatar: '😎',
     coins: 10000,
     banned: false,
     createdAt: new Date().toISOString()
   };
   accounts.set(key, userObj);
-  return res.json({ name: userObj.name, contact: userObj.contact, avatar: userObj.avatar, coins: userObj.coins });
+  return res.json({ uid: userObj.uid, verified: userObj.verified, name: userObj.name, contact: userObj.contact, avatar: userObj.avatar, coins: userObj.coins });
 });
 
 app.post('/api/auth/login', (req, res) => {
@@ -51,7 +65,8 @@ app.post('/api/auth/login', (req, res) => {
   if (acc.banned) {
     return res.status(403).json({ error: 'تم إيقاف هذا الحساب من قبل الإدارة.' });
   }
-  return res.json({ name: acc.name, contact: acc.contact, avatar: acc.avatar, coins: acc.coins });
+  if (!acc.uid) acc.uid = genUid();
+  return res.json({ uid: acc.uid, verified: Boolean(acc.verified), name: acc.name, contact: acc.contact, avatar: acc.avatar, coins: acc.coins });
 });
 
 // Provide Google Client ID if configured in environment
@@ -236,6 +251,11 @@ wss.on('connection', (ws) => {
         if (typeof msg.entrance === 'string') client.entrance = msg.entrance.slice(0, 80);
         if (msg.avatar) client.avatar = String(msg.avatar).slice(0, 8);
         if (typeof msg.picture === 'string') client.picture = msg.picture.slice(0, 300);
+        if (msg.uid) client.uid = String(msg.uid).slice(0, 16);
+        const matchedAcc = findAccountByKeyOrUid(client.contact || client.uid);
+        client.verified = matchedAcc ? Boolean(matchedAcc.verified) : Boolean(msg.verified);
+        if (msg.wealthLv) client.wealthLv = Math.max(1, Number(msg.wealthLv) || 1);
+        if (msg.charmLv) client.charmLv = Math.max(1, Number(msg.charmLv) || 1);
         break;
       }
 
@@ -330,11 +350,23 @@ wss.on('connection', (ws) => {
         seat.avatar = client.avatar;
         seat.picture = client.picture || '';
         seat.frame = client.frame || '';
+        seat.uid = client.uid || '';
+        seat.verified = Boolean(client.verified);
         seat.muted = false;
         seat.speaking = false;
         room.messages.push({ sender: 'النظام', text: `صعد ${client.name} على المايك 🎙️`, system: true });
         sendRoomState(room.id);
         broadcastRoomsList();
+        break;
+      }
+
+      case 'lock_seat': {
+        const room = rooms.get(client.roomId);
+        if (!room) return;
+        const seat = room.seats[Number(msg.index)];
+        if (!seat || seat.occupied) return;
+        seat.locked = !seat.locked;
+        sendRoomState(room.id);
         break;
       }
 
@@ -384,6 +416,8 @@ wss.on('connection', (ws) => {
         if (!room || !msg.text) return;
         room.messages.push({
           sender: client.name,
+          verified: Boolean(client.verified),
+          wealthLv: client.wealthLv || 1,
           text: String(msg.text).slice(0, 300),
           system: false
         });
@@ -493,6 +527,8 @@ app.post('/api/admin/login', (req, res) => {
 
 app.get('/api/admin/overview', requireAdmin, (req, res) => {
   const usersList = Array.from(accounts.values()).map(u => ({
+    uid: u.uid || '50000000',
+    verified: Boolean(u.verified),
     contact: u.contact,
     name: u.name,
     coins: u.coins || 0,
@@ -518,9 +554,9 @@ app.post('/api/admin/topup', requireAdmin, (req, res) => {
   if (!key || !Number.isFinite(amt) || amt <= 0) {
     return res.status(400).json({ error: 'أدخل البريد/الرقم وكمية عملات صحيحة.' });
   }
-  let acc = accounts.get(key);
+  let acc = findAccountByKeyOrUid(key);
   if (!acc) {
-    acc = { contact: key, name: key, passwordHash: hashPass('1234'), avatar: '😎', coins: 0, banned: false, createdAt: new Date().toISOString() };
+    acc = { uid: genUid(), verified: false, contact: key, name: key, passwordHash: hashPass('1234'), avatar: '😎', coins: 0, banned: false, createdAt: new Date().toISOString() };
     accounts.set(key, acc);
   }
   acc.coins = (acc.coins || 0) + amt;
@@ -528,7 +564,7 @@ app.post('/api/admin/topup', requireAdmin, (req, res) => {
 
   // Notify any connected WebSocket client matching this contact or name
   for (const c of clients.values()) {
-    if ((c.contact === key || c.name === acc.name) && c.ws.readyState === 1) {
+    if ((c.contact === acc.contact || c.uid === acc.uid || c.name === acc.name) && c.ws.readyState === 1) {
       c.ws.send(JSON.stringify({ type: 'admin_topup', amount: amt, newBalance: acc.coins }));
     }
   }
@@ -541,6 +577,20 @@ app.post('/api/admin/toggle-ban', requireAdmin, (req, res) => {
   if (!acc) return res.status(404).json({ error: 'المستخدم غير موجود' });
   acc.banned = !acc.banned;
   res.json({ ok: true, banned: acc.banned });
+});
+
+app.post('/api/admin/toggle-verify', requireAdmin, (req, res) => {
+  const key = String((req.body || {}).contact || (req.body || {}).uid || '').trim().toLowerCase();
+  const acc = findAccountByKeyOrUid(key);
+  if (!acc) return res.status(404).json({ error: 'المستخدم غير موجود' });
+  acc.verified = !acc.verified;
+  for (const c of clients.values()) {
+    if ((c.contact === acc.contact || c.uid === acc.uid || c.name === acc.name) && c.ws.readyState === 1) {
+      c.verified = acc.verified;
+      c.ws.send(JSON.stringify({ type: 'admin_verify', verified: acc.verified }));
+    }
+  }
+  res.json({ ok: true, verified: acc.verified });
 });
 
 app.post('/api/admin/rooms/delete', requireAdmin, (req, res) => {

@@ -80,7 +80,7 @@
     <div class="glass rounded-2xl p-4 space-y-3 border border-amber-400/30">
       <h2 class="text-sm font-extrabold text-white">شحن عملات لمستخدم (طلبات الواتساب) 🪙</h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <input id="topupContact" type="text" placeholder="البريد أو رقم الهاتف" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        <input id="topupContact" type="text" placeholder="UID أو البريد أو رقم الهاتف" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
         <input id="topupAmount" type="number" value="10000" placeholder="عدد العملات (مثلاً 10000)" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
         <button id="topupSubmitBtn" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold transition">إرسال العملات فوراً</button>
       </div>
@@ -164,11 +164,12 @@
       usersEl.innerHTML = data.users.map(u => `
         <div class="bg-white/5 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <p class="text-sm font-bold text-white">${u.name} ${u.banned ? '<span class="text-rose-400 text-xs">(محظور)</span>' : ''}</p>
-            <p class="text-[11px] text-slate-400" dir="ltr">${u.contact} • 🪙 ${(u.coins || 0).toLocaleString('en-US')}</p>
+            <p class="text-sm font-bold text-white">${u.name} ${u.verified ? '<span class="text-sky-400 text-xs">☑️ موثق</span>' : ''} ${u.banned ? '<span class="text-rose-400 text-xs">(محظور)</span>' : ''}</p>
+            <p class="text-[11px] text-slate-400" dir="ltr">UID: ${u.uid || '-'} • ${u.contact} • 🪙 ${(u.coins || 0).toLocaleString('en-US')}</p>
           </div>
-          <div class="flex gap-2">
-            <button onclick="fillTopup('${u.contact}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">شحن</button>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleVerify('${u.uid || u.contact}')" class="px-3 py-1.5 rounded-lg ${u.verified ? 'bg-slate-600/40 text-slate-300' : 'bg-sky-500/20 text-sky-300'} text-xs font-bold">${u.verified ? 'إلغاء التوثيق' : 'توثيق ☑️'}</button>
+            <button onclick="fillTopup('${u.uid || u.contact}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">شحن</button>
             <button onclick="toggleBan('${u.contact}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">${u.banned ? 'فك الحظر' : 'حظر'}</button>
           </div>
         </div>
@@ -178,6 +179,12 @@
     window.fillTopup = (contact) => {
       document.getElementById('topupContact').value = contact;
       document.getElementById('topupAmount').focus();
+    };
+
+    window.toggleVerify = async (key) => {
+      const res = await api('/api/admin/toggle-verify', 'POST', { contact: key });
+      showToast(res.data.verified ? '☑️ تم توثيق الحساب بنجاح' : 'تم إلغاء توثيق الحساب');
+      loadOverview();
     };
 
     window.toggleBan = async (contact) => {

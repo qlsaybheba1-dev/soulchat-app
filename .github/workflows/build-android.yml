@@ -16,13 +16,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '20'
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
       - name: Install Capacitor & Dependencies
         run: |
@@ -35,6 +35,19 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Apply Royal App Icon
+        run: |
+          if [ -f "public/icon.png" ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for pair in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+              dir="android/app/src/main/res/mipmap-${pair%%:*}"
+              sz="${pair##*:}"
+              mkdir -p "$dir"
+              convert public/icon.png -resize ${sz}x${sz} "$dir/ic_launcher.png"
+              convert public/icon.png -resize ${sz}x${sz} "$dir/ic_launcher_round.png"
+            done
+          fi
 
       - name: Grant Microphone Permissions in AndroidManifest
         run: |

@@ -1,19 +1,17 @@
 {
-  "name": "سول شات — غرف الدردشة الصوتية",
+  "name": "سول شات - SoulChat",
   "short_name": "سول شات",
-  "description": "تطبيق غرف دردشة صوتية جماعية مباشر مثل سول شيل",
+  "description": "غرف دردشة صوتية جماعية مباشر",
   "start_url": "/",
   "display": "standalone",
+  "background_color": "#0e1142",
+  "theme_color": "#141654",
   "orientation": "portrait",
-  "background_color": "#0d0b1f",
-  "theme_color": "#7c3aed",
-  "lang": "ar",
-  "dir": "rtl",
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
