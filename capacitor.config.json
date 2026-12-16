@@ -4,7 +4,7 @@
   "webDir": "public",
   "bundledWebRuntime": false,
   "server": {
-    "url": "https://soulchat-voice-app.onrender.com",
+    "url": "https://soulchat-app.onrender.com",
     "cleartext": false
   },
   "android": {
