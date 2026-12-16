@@ -1,0 +1,13 @@
+{
+  "appId": "com.soulchat.voiceapp",
+  "appName": "سول شات",
+  "webDir": "public",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://soulchat-voice-app.onrender.com",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

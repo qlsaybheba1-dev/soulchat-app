@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة إدارة سول شات</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #1f143d 0%, #0d0b1f 60%, #070612 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(24, 20, 48, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col items-center">
+
+  <!-- LOGIN GATE -->
+  <div id="loginBox" class="w-full max-w-sm glass rounded-2xl p-6 mt-16 space-y-4 border border-purple-500/30">
+    <div class="text-center space-y-1">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-purple-600 to-cyan-400 flex items-center justify-center">
+        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+      </div>
+      <h1 class="text-lg font-extrabold text-white pt-1">لوحة إدارة سول شات</h1>
+      <p class="text-xs text-slate-400">أدخل رمز الإدارة للدخول (الافتراضي: 1234)</p>
+    </div>
+    <input id="pinInput" type="password" placeholder="رمز الإدارة" class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white text-center focus:outline-none focus:border-purple-400" />
+    <p id="loginErr" class="hidden text-xs text-rose-400 text-center font-bold"></p>
+    <button id="loginBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-extrabold">دخول الإدارة</button>
+    <a href="/" class="block text-center text-xs text-slate-400 hover:text-white pt-1">← العودة إلى التطبيق</a>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel" class="hidden w-full max-w-4xl space-y-4">
+    <header class="glass rounded-2xl p-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-400 flex items-center justify-center">
+          <i data-lucide="shield" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold text-white">لوحة تحكم الإدارة</h1>
+          <p class="text-[11px] text-emerald-400">إدارة الغرف والمستخدمين وشحن العملات</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="refreshBtn" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-200">تحديث 🔄</button>
+        <a href="/" class="px-3 py-1.5 rounded-xl bg-purple-600/30 border border-purple-400/30 text-xs font-bold text-purple-200">التطبيق</a>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="glass rounded-2xl p-3.5">
+        <p class="text-[11px] text-slate-400">المتصلون الآن</p>
+        <p id="statOnline" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="glass rounded-2xl p-3.5">
+        <p class="text-[11px] text-slate-400">الغرف النشطة</p>
+        <p id="statRooms" class="text-2xl font-extrabold text-purple-300 mt-1">0</p>
+      </div>
+      <div class="glass rounded-2xl p-3.5">
+        <p class="text-[11px] text-slate-400">الحسابات المسجلة</p>
+        <p id="statUsers" class="text-2xl font-extrabold text-cyan-300 mt-1">0</p>
+      </div>
+      <div class="glass rounded-2xl p-3.5">
+        <p class="text-[11px] text-slate-400">العملات المشحونة</p>
+        <p id="statCoins" class="text-2xl font-extrabold text-amber-300 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Manual Top-Up Tool (for WhatsApp Agent) -->
+    <div class="glass rounded-2xl p-4 space-y-3 border border-amber-400/30">
+      <h2 class="text-sm font-extrabold text-white">شحن عملات لمستخدم (طلبات الواتساب) 🪙</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <input id="topupContact" type="text" placeholder="البريد أو رقم الهاتف" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        <input id="topupAmount" type="number" value="10000" placeholder="عدد العملات (مثلاً 10000)" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        <button id="topupSubmitBtn" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold transition">إرسال العملات فوراً</button>
+      </div>
+    </div>
+
+    <!-- Rooms List -->
+    <div class="glass rounded-2xl p-4 space-y-3">
+      <h2 class="text-sm font-extrabold text-white">الغرف الصوتية النشطة</h2>
+      <div id="adminRoomsList" class="space-y-2"></div>
+    </div>
+
+    <!-- Users List -->
+    <div class="glass rounded-2xl p-4 space-y-3">
+      <h2 class="text-sm font-extrabold text-white">المستخدمون المسجلون</h2>
+      <div id="adminUsersList" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 border border-emerald-400/50 text-xs font-bold text-white shadow-xl"></div>
+
+  <script>
+    let adminPin = '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    async function api(url, method = 'GET', body = null) {
+      const opts = {
+        method,
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminPin }
+      };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(url, opts);
+      return { ok: res.ok, data: await res.json() };
+    }
+
+    document.getElementById('loginBtn').onclick = async () => {
+      const pin = document.getElementById('pinInput').value.trim();
+      const err = document.getElementById('loginErr');
+      err.classList.add('hidden');
+      const res = await api('/api/admin/login', 'POST', { pin });
+      if (!res.ok) {
+        err.textContent = res.data.error || 'رمز غير صحيح';
+        err.classList.remove('hidden');
+        return;
+      }
+      adminPin = pin;
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('adminPanel').classList.remove('hidden');
+      loadOverview();
+    };
+
+    async function loadOverview() {
+      const { ok, data } = await api('/api/admin/overview');
+      if (!ok) return;
+
+      document.getElementById('statOnline').textContent = data.stats.onlineCount;
+      document.getElementById('statRooms').textContent = data.stats.roomsCount;
+      document.getElementById('statUsers').textContent = data.stats.usersCount;
+      document.getElementById('statCoins').textContent = data.stats.totalRechargedCoins.toLocaleString('en-US');
+
+      const roomsEl = document.getElementById('adminRoomsList');
+      roomsEl.innerHTML = data.rooms.map(r => `
+        <div class="bg-white/5 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-bold text-white">${r.title} <span class="text-[11px] text-purple-300">(${r.category})</span></p>
+            <p class="text-[11px] text-slate-400">ID: ${r.id} • متصل: ${r.listeners}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="announceRoom(${r.id})" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold">إرسال تنبيه</button>
+            <button onclick="deleteRoom(${r.id})" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">لا توجد غرف حالياً.</p>';
+
+      const usersEl = document.getElementById('adminUsersList');
+      usersEl.innerHTML = data.users.map(u => `
+        <div class="bg-white/5 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-bold text-white">${u.name} ${u.banned ? '<span class="text-rose-400 text-xs">(محظور)</span>' : ''}</p>
+            <p class="text-[11px] text-slate-400" dir="ltr">${u.contact} • 🪙 ${(u.coins || 0).toLocaleString('en-US')}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="fillTopup('${u.contact}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">شحن</button>
+            <button onclick="toggleBan('${u.contact}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">${u.banned ? 'فك الحظر' : 'حظر'}</button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">لم يسجل أي مستخدم بالبريد أو الهاتف بعد.</p>';
+    }
+
+    window.fillTopup = (contact) => {
+      document.getElementById('topupContact').value = contact;
+      document.getElementById('topupAmount').focus();
+    };
+
+    window.toggleBan = async (contact) => {
+      await api('/api/admin/toggle-ban', 'POST', { contact });
+      showToast('تم تحديث حالة المستخدم');
+      loadOverview();
+    };
+
+    window.deleteRoom = async (roomId) => {
+      await api('/api/admin/rooms/delete', 'POST', { roomId });
+      showToast('تم حذف الغرفة');
+      loadOverview();
+    };
+
+    window.announceRoom = async (roomId) => {
+      const msg = document.getElementById('topupContact').value.trim() || 'مرحباً بكم في سول شات!';
+      await api('/api/admin/rooms/announce', 'POST', { roomId, text: msg });
+      showToast('تم إرسال تنبيه الإدارة للغرفة');
+    };
+
+    document.getElementById('topupSubmitBtn').onclick = async () => {
+      const contact = document.getElementById('topupContact').value.trim();
+      const amount = Number(document.getElementById('topupAmount').value);
+      const res = await api('/api/admin/topup', 'POST', { contact, amount });
+      if (!res.ok) {
+        showToast(res.data.error || 'تعذر الشحن');
+        return;
+      }
+      showToast(`تم شحن ${amount.toLocaleString('en-US')} عملة بنجاح 🪙`);
+      loadOverview();
+    };
+
+    document.getElementById('refreshBtn').onclick = loadOverview;
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
