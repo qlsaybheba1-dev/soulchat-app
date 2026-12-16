@@ -11,6 +11,11 @@ const wss = new WebSocketServer({ server, perMessageDeflate: false });
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
+app.get('/download', (req, res) => {
+  res.redirect('https://github.com/qlsaybheba1-dev/soulchat-app/releases/download/v2.0.0/SoulChat.apk');
+});
+
+
 // In-memory accounts store (email or phone -> user)
 const crypto = require('crypto');
 const accounts = new Map();
@@ -32,7 +37,7 @@ function hashPass(pw) {
 }
 
 app.post('/api/auth/register', (req, res) => {
-  const { contact, password, name } = req.body || {};
+  const { contact, password, name, gender, dob, country } = req.body || {};
   const key = String(contact || '').trim().toLowerCase();
   if (!key || !password || String(password).length < 4) {
     return res.status(400).json({ error: 'أدخل البريد الإلكتروني أو رقم الهاتف وكلمة مرور (4 أحرف على الأقل).' });
@@ -45,6 +50,9 @@ app.post('/api/auth/register', (req, res) => {
     name: String(name || 'مستخدم').trim().slice(0, 32),
     passwordHash: hashPass(password),
     uid: genUid(),
+    gender: gender === 'female' ? 'female' : 'male',
+    dob: String(dob || '').slice(0, 20),
+    country: String(country || '').slice(0, 40),
     verified: false,
     avatar: '😎',
     coins: 10000,
@@ -52,7 +60,7 @@ app.post('/api/auth/register', (req, res) => {
     createdAt: new Date().toISOString()
   };
   accounts.set(key, userObj);
-  return res.json({ uid: userObj.uid, verified: userObj.verified, name: userObj.name, contact: userObj.contact, avatar: userObj.avatar, coins: userObj.coins });
+  return res.json({ uid: userObj.uid, gender: userObj.gender, dob: userObj.dob, country: userObj.country, verified: userObj.verified, name: userObj.name, contact: userObj.contact, avatar: userObj.avatar, coins: userObj.coins });
 });
 
 app.post('/api/auth/login', (req, res) => {
@@ -66,7 +74,7 @@ app.post('/api/auth/login', (req, res) => {
     return res.status(403).json({ error: 'تم إيقاف هذا الحساب من قبل الإدارة.' });
   }
   if (!acc.uid) acc.uid = genUid();
-  return res.json({ uid: acc.uid, verified: Boolean(acc.verified), name: acc.name, contact: acc.contact, avatar: acc.avatar, coins: acc.coins });
+  return res.json({ uid: acc.uid, gender: acc.gender || 'male', dob: acc.dob || '', country: acc.country || '', verified: Boolean(acc.verified), name: acc.name, contact: acc.contact, avatar: acc.avatar, coins: acc.coins });
 });
 
 // Provide Google Client ID if configured in environment
@@ -162,6 +170,7 @@ const rooms = new Map([
   }]
 ]);
 
+const salaryWithdrawals = [];
 const clients = new Map();
 
 function getRoomSummaryList() {
@@ -439,12 +448,20 @@ wss.on('connection', (ws) => {
         }
         const text = `🎁 أرسل ${client.name} هدية ${msg.emoji || '🌹'} (${msg.giftName || 'هدية'}) إلى ${msg.recipient || 'الجميع'}!`;
         room.messages.push({ sender: 'النظام', text, system: true });
+        if (msg.recipient && msg.recipient !== 'الجميع') {
+          for (const c of clients.values()) {
+            if (c.roomId === room.id && c.name === msg.recipient && c.ws.readyState === 1) {
+              c.ws.send(JSON.stringify({ type: 'support_received', amount: giftVal }));
+            }
+          }
+        }
         broadcastToRoom(room.id, {
           type: 'gift_event',
           sender: client.name,
           recipient: msg.recipient,
           emoji: msg.emoji,
-          giftName: msg.giftName
+          giftName: msg.giftName,
+          price: giftVal
         });
         sendRoomState(room.id);
         break;
@@ -505,6 +522,46 @@ wss.on('connection', (ws) => {
 });
 
 
+// ---------- SALARY WITHDRAWAL (50% DEDUCTION ON SUPPORT) ----------
+app.post('/api/salary/withdraw', (req, res) => {
+  const { uid, name, contact, gender, grossSupport, method, details } = req.body || {};
+  const acc = findAccountByKeyOrUid(contact || uid);
+  const actualGender = acc ? (acc.gender || 'male') : gender;
+  if (actualGender !== 'female') {
+    return res.status(403).json({ error: 'عذراً، ميزة سحب الرواتب مخصصة لحسابات البنات فقط.' });
+  }
+  const gross = Number(grossSupport);
+  if (!Number.isFinite(gross) || gross < 20000) {
+    return res.status(400).json({ error: 'الحد الأدنى للسحب هو 20,000 عملة دعم ($1 صافي بعد خصم 50%).' });
+  }
+  const netCoins = Math.floor(gross * 0.5);
+  const netUsd = Number((netCoins / 10000).toFixed(2));
+  const item = {
+    id: 'W_' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    uid: String(uid || ''),
+    name: String(name || 'مستخدم').slice(0, 32),
+    contact: String(contact || '').slice(0, 64),
+    grossSupport: gross,
+    deductionPercent: 50,
+    netCoins,
+    netUsd,
+    method: String(method || 'حوالة').slice(0, 40),
+    details: String(details || '').slice(0, 140),
+    status: 'قيد المراجعة',
+    createdAt: new Date().toISOString()
+  };
+  salaryWithdrawals.unshift(item);
+  res.json({ ok: true, withdrawal: item });
+});
+
+app.post('/api/admin/withdraw/status', requireAdmin, (req, res) => {
+  const { id, status } = req.body || {};
+  const w = salaryWithdrawals.find(x => x.id === id);
+  if (!w) return res.status(404).json({ error: 'الطلب غير موجود' });
+  w.status = status === 'approved' ? 'تم التسليم ✅' : 'مرفوض ❌';
+  res.json({ ok: true, withdrawal: w });
+});
+
 // ---------- ADMIN DASHBOARD API ----------
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
 let totalRechargedCoins = 0;
@@ -528,6 +585,9 @@ app.post('/api/admin/login', (req, res) => {
 app.get('/api/admin/overview', requireAdmin, (req, res) => {
   const usersList = Array.from(accounts.values()).map(u => ({
     uid: u.uid || '50000000',
+    gender: u.gender || 'male',
+    dob: u.dob || '',
+    country: u.country || '',
     verified: Boolean(u.verified),
     contact: u.contact,
     name: u.name,
@@ -543,7 +603,8 @@ app.get('/api/admin/overview', requireAdmin, (req, res) => {
       totalRechargedCoins
     },
     rooms: getRoomSummaryList(),
-    users: usersList
+    users: usersList,
+    withdrawals: salaryWithdrawals
   });
 });
 

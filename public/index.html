@@ -488,6 +488,11 @@
         <div style="font-weight:900;font-size:14px;">👛 المحفظة (شحن الكوينز)</div>
         <div style="font-weight:900;font-size:14px;color:#fde68a;">💎 <span id="walletCoinsText">10,000</span> ◀</div>
       </div>
+      <!-- Salary Withdrawal Banner (Female-only, 50% deduction) -->
+      <div class="wallet-banner" style="background:linear-gradient(90deg,#be185d,#db2777,#9333ea);margin-top:-2px;" onclick="openSalaryModal()">
+        <div style="font-weight:900;font-size:13px;">💵 سحب الرواتب (حسابات البنات فقط)</div>
+        <div style="font-weight:800;font-size:12px;color:#fbcfe8;">خصم 50% على الدعم ◀</div>
+      </div>
 
       <!-- 2x4 Main Grid -->
       <div class="hub-card">
@@ -627,20 +632,84 @@
 
 <!-- ================= MODALS ================= -->
 
-<!-- 1. Auth Modal (Google Sign-In + Email/Phone + Guest) -->
+<!-- 1. Auth Modal (Login + 4-Step Register Wizard) -->
 <div id="authModal" class="modal-backdrop center hidden">
   <div class="modal-sheet">
-    <div class="modal-head"><span>👤 تسجيل الدخول / الحساب</span><button class="close-x" onclick="closeModal('authModal')">✕</button></div>
+    <div class="modal-head"><span>👤 تسجيل الدخول / إنشاء حساب</span><button class="close-x" onclick="closeModal('authModal')">✕</button></div>
     <div id="googleBtnWrap" style="margin-bottom:10px;display:flex;justify-content:center;"></div>
-    <div style="display:flex;gap:6px;margin-bottom:8px;">
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
       <button id="authTabLogin" onclick="setAuthMode('login')" class="cat-btn active" style="flex:1;">دخول</button>
-      <button id="authTabReg" onclick="setAuthMode('register')" class="cat-btn" style="flex:1;">حساب جديد</button>
+      <button id="authTabReg" onclick="setAuthMode('register')" class="cat-btn" style="flex:1;">حساب جديد (4 خطوات)</button>
     </div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <input id="authName" placeholder="الاسم المستعار" class="hidden" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:9px;color:#fff;" />
-      <input id="authContact" placeholder="البريد الإلكتروني أو رقم الهاتف" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:9px;color:#fff;" />
-      <input id="authPass" type="password" placeholder="كلمة المرور" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:9px;color:#fff;" />
-      <button onclick="submitAuth()" style="background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;padding:10px;border-radius:12px;font-weight:800;">متابعة</button>
+
+    <!-- Login Pane -->
+    <div id="loginPane" style="display:flex;flex-direction:column;gap:8px;">
+      <input id="loginContact" placeholder="البريد الإلكتروني أو رقم الهاتف" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:10px;color:#fff;" />
+      <input id="loginPass" type="password" placeholder="كلمة المرور" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:10px;color:#fff;" />
+      <button onclick="submitLogin()" style="background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;padding:10px;border-radius:12px;font-weight:800;">تسجيل الدخول</button>
+    </div>
+
+    <!-- 4-Step Register Wizard -->
+    <div id="registerPane" class="hidden">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#67e8f9;font-weight:800;margin-bottom:8px;">
+        <span id="regStepLabel">الخطوة 1 من 4: البريد أو الهاتف</span>
+        <span id="regDots">● ○ ○ ○</span>
+      </div>
+
+      <!-- Step 1: Email or Phone + Password -->
+      <div id="regStep1" style="display:flex;flex-direction:column;gap:8px;">
+        <input id="regContact" placeholder="عنوان البريد الإلكتروني أو رقم الهاتف" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:10px;color:#fff;" />
+        <input id="regPass" type="password" placeholder="كلمة المرور (4 أحرف على الأقل)" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:10px;color:#fff;" />
+        <button onclick="goRegStep(2)" style="background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;padding:10px;border-radius:12px;font-weight:800;">التالي ◀</button>
+      </div>
+
+      <!-- Step 2: Gender (ذكر أو أنثى) -->
+      <div id="regStep2" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button type="button" id="btnGenMale" onclick="pickRegGender('male')" style="padding:16px 8px;border-radius:14px;background:rgba(59,130,246,0.22);border:2px solid #3b82f6;color:#fff;font-weight:800;font-size:14px;">👨 ذكر</button>
+          <button type="button" id="btnGenFemale" onclick="pickRegGender('female')" style="padding:16px 8px;border-radius:14px;background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.15);color:#fff;font-weight:800;font-size:14px;">👩 أنثى</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="goRegStep(1)" style="flex:1;background:rgba(255,255,255,0.12);color:#fff;padding:10px;border-radius:12px;font-weight:700;">رجوع</button>
+          <button onclick="goRegStep(3)" style="flex:2;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;padding:10px;border-radius:12px;font-weight:800;">التالي ◀</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Date of Birth (المواليد) -->
+      <div id="regStep3" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;color:#cbd5e1;font-weight:700;">اختر تاريخ الميلاد:</label>
+        <input id="regDob" type="date" value="2000-01-01" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:10px;color:#fff;" />
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button onclick="goRegStep(2)" style="flex:1;background:rgba(255,255,255,0.12);color:#fff;padding:10px;border-radius:12px;font-weight:700;">رجوع</button>
+          <button onclick="goRegStep(4)" style="flex:2;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;padding:10px;border-radius:12px;font-weight:800;">التالي ◀</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Country (الدولة فقط) -->
+      <div id="regStep4" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;color:#cbd5e1;font-weight:700;">اختر الدولة:</label>
+        <select id="regCountry" style="background:#1e2268;border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:10px;color:#fff;">
+          <option value="🇸🇾 سوريا">🇸🇾 سوريا</option>
+          <option value="🇸🇦 السعودية">🇸🇦 السعودية</option>
+          <option value="🇪🇬 مصر">🇪🇬 مصر</option>
+          <option value="🇮🇶 العراق">🇮🇶 العراق</option>
+          <option value="🇯🇴 الأردن">🇯🇴 الأردن</option>
+          <option value="🇱🇧 لبنان">🇱🇧 لبنان</option>
+          <option value="🇦🇪 الإمارات">🇦🇪 الإمارات</option>
+          <option value="🇰🇼 الكويت">🇰🇼 الكويت</option>
+          <option value="🇶🇦 قطر">🇶🇦 قطر</option>
+          <option value="🇲🇦 المغرب">🇲🇦 المغرب</option>
+          <option value="🇩🇿 الجزائر">🇩🇿 الجزائر</option>
+          <option value="🇹🇳 تونس">🇹🇳 تونس</option>
+          <option value="🇹🇷 تركيا">🇹🇷 تركيا</option>
+          <option value="🇩🇪 ألمانيا">🇩🇪 ألمانيا</option>
+          <option value="🌍 دولة أخرى">🌍 دولة أخرى</option>
+        </select>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button onclick="goRegStep(3)" style="flex:1;background:rgba(255,255,255,0.12);color:#fff;padding:10px;border-radius:12px;font-weight:700;">رجوع</button>
+          <button onclick="submitRegister()" style="flex:2;background:linear-gradient(90deg,#10b981,#06b6d4);color:#fff;padding:10px;border-radius:12px;font-weight:800;">إنشاء الحساب ✅</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -756,7 +825,8 @@
     <div style="display:flex;gap:6px;margin-bottom:10px;">
       <button class="cat-btn active" id="stTabTopup" onclick="setStoreTab('topup')">🪙 شحن الكوينز</button>
       <button class="cat-btn" id="stTabAcc" onclick="setStoreTab('accessories')">👑 الاكسسوارات</button>
-      <button class="cat-btn" id="stTabWa" onclick="setStoreTab('whatsapp')">💬 الوكيل الرسمي</button>
+      <button class="cat-btn" id="stTabWa" onclick="setStoreTab('whatsapp')">💬 الوكيل</button>
+      <button class="cat-btn" onclick="closeModal('storeModal');openSalaryModal();">💵 الرواتب</button>
     </div>
     <div id="storeBody"></div>
   </div>
@@ -766,7 +836,16 @@
 <div id="giftModal" class="modal-backdrop hidden">
   <div class="modal-sheet">
     <div class="modal-head"><span>🎁 إرسال هدية فاخرة</span><button class="close-x" onclick="closeModal('giftModal')">✕</button></div>
+    <select id="giftRecipient" style="width:100%;background:#1e2268;border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:8px;color:#fff;margin-bottom:8px;font-size:12px;"></select>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="giftsGrid"></div>
+  </div>
+</div>
+
+<!-- 11. Salary Withdrawal Modal (Female-only, 50% deduction) -->
+<div id="salaryModal" class="modal-backdrop center hidden">
+  <div class="modal-sheet">
+    <div class="modal-head"><span>💵 سحب الرواتب (حسابات البنات)</span><button class="close-x" onclick="closeModal('salaryModal')">✕</button></div>
+    <div id="salaryModalBody"></div>
   </div>
 </div>
 
@@ -846,6 +925,8 @@ const user = savedUser || {
   wealthXp: 120,      // الثروة
   popularityXp: 80,   // الشعبية
   behaviorXp: 500,    // السلوك (يبدأ عالي 500 = Lv.5 سلوك ممتاز)
+  gender: 'female',
+  supportReceived: 0,
   verified: false,
   todayProfit: 0
 };
@@ -943,6 +1024,10 @@ function connectWS() {
       handleRtcSignal(msg.fromId, msg.signal);
     } else if (msg.type === 'peer_left') {
       closePeer(msg.peerId);
+    } else if (msg.type === 'support_received') {
+      user.supportReceived = (user.supportReceived || 0) + (Number(msg.amount) || 0);
+      saveUser();
+      showToast(`🎁 استلمت دعماً جديداً: +${Number(msg.amount).toLocaleString('en-US')} عملة دعم!`);
     } else if (msg.type === 'gift_event') {
       showToast(`🎁 ${msg.sender} أرسل ${msg.emoji} ${msg.giftName}!`);
       if (msg.recipient === user.name) addPopularityXp(25);
@@ -1466,6 +1551,9 @@ const GIFTS = [
   { name: 'قلعة ملكية', emoji: '🏰', price: 500000 }
 ];
 function openGiftModal() {
+  const seats = (currentRoom?.seats || []).filter(s => s.occupied);
+  document.getElementById('giftRecipient').innerHTML = '<option value="الجميع">إرسال إلى: الجميع في الغرفة</option>' +
+    seats.map(s => `<option value="${s.name}">إرسال إلى: ${s.name}</option>`).join('');
   document.getElementById('giftModal').classList.remove('hidden');
   document.getElementById('giftsGrid').innerHTML = GIFTS.map(g => `
     <button onclick="sendGift('${g.name}','${g.emoji}',${g.price})" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:10px;color:#fff;">
@@ -1481,7 +1569,8 @@ function sendGift(giftName, emoji, price) {
   addBehaviorXp(5);
   saveUser();
   closeModal('giftModal');
-  ws.send(JSON.stringify({ type: 'send_gift', giftName, emoji, price, recipient: 'الجميع' }));
+  const recipient = document.getElementById('giftRecipient')?.value || 'الجميع';
+  ws.send(JSON.stringify({ type: 'send_gift', giftName, emoji, price, recipient }));
 }
 
 function renderLevelsHtml() {
@@ -1517,7 +1606,7 @@ function openLevelsModal() {
 }
 function openProfileModal() {
   document.getElementById('profName').innerHTML = user.name + (user.verified ? ' ☑️' : '');
-  document.getElementById('profUid').textContent = 'UID · ' + user.uid;
+  document.getElementById('profUid').textContent = `UID · ${user.uid}` + (user.country ? ` • ${user.country}` : '') + (user.dob ? ` • 🎂 ${user.dob}` : '');
   document.getElementById('profBio').textContent = user.bio || 'أهلاً بكم في غرفتي الصوتية ✨';
   document.getElementById('profAva').innerHTML = user.picture ? `<img src="${user.picture}" />` : user.avatar;
   document.getElementById('profileLevelsContainer').innerHTML = renderLevelsHtml();
@@ -1596,25 +1685,140 @@ function sendWhisper() {
   showToast('🤫 تم إرسال الهمس السري');
 }
 
+
+function openSalaryModal() {
+  const body = document.getElementById('salaryModalBody');
+  if (user.gender !== 'female') {
+    body.innerHTML = `
+      <div class="level-box" style="text-align:center;padding:18px;">
+        <div style="font-size:36px;">👩🚫</div>
+        <div style="font-weight:900;font-size:15px;margin:8px 0;color:#fda4af;">ميزة مخصصة لحسابات البنات فقط</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">نظام سحب الرواتب من مجموع الدعم متاح حصرياً لحسابات الأنوثة.</div>
+        <button onclick="user.gender='female';saveUser();openSalaryModal();" style="background:rgba(236,72,153,0.25);color:#f9a8d4;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:700;">تحويل الحساب إلى أنثى (تجريبي)</button>
+      </div>`;
+    document.getElementById('salaryModal').classList.remove('hidden');
+    return;
+  }
+  const gross = user.supportReceived || 0;
+  const ded = Math.floor(gross * 0.5);
+  const net = gross - ded;
+  const netUsd = (net / 10000).toFixed(2);
+  body.innerHTML = `
+    <div class="level-box">
+      <div style="display:flex;justify-content:space-between;font-size:12px;"><span>🎁 مجموع الدعم المستلم:</span><b>${gross.toLocaleString('en-US')} 💎</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#fda4af;margin-top:4px;"><span>📉 خصم المنصة (50%):</span><b>-${ded.toLocaleString('en-US')} 💎</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;color:#4ade80;margin-top:6px;border-top:1px solid rgba(255,255,255,0.12);padding-top:6px;">
+        <span>💵 صافي الراتب للسحب:</span><b>${net.toLocaleString('en-US')} 💎 ($${netUsd})</b>
+      </div>
+    </div>
+    <select id="wdMethod" style="width:100%;background:#1e2268;border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:9px;color:#fff;margin-bottom:8px;font-size:12px;">
+      <option value="واتساب الوكيل">عبر وكيل الشحن والرواتب (+963980553967)</option>
+      <option value="شام كاش">شام كاش</option>
+      <option value="USDT">USDT (TRC20)</option>
+      <option value="حوالة مالية">حوالة مالية</option>
+    </select>
+    <input id="wdDetails" placeholder="رقم المحفظة / اسم المستلم الكامل" style="width:100%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:9px;color:#fff;margin-bottom:10px;font-size:12px;" />
+    <button onclick="submitSalaryWithdraw()" style="width:100%;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;padding:10px;border-radius:12px;font-weight:800;">إرسال طلب سحب الراتب 💵</button>
+    <button onclick="exchangeSupportToCoins()" style="width:100%;margin-top:8px;background:linear-gradient(90deg,#0284c7,#06b6d4);color:#fff;padding:10px;border-radius:12px;font-weight:800;">🔄 استبدال الدعم إلى عملات شراء (💎 ${gross.toLocaleString('en-US')})</button>
+    <div style="font-size:10px;color:#94a3b8;text-align:center;margin-top:6px;">الحد الأدنى للسحب: 20,000 عملة دعم ($1 صافي بعد خصم 50%)</div>`;
+  document.getElementById('salaryModal').classList.remove('hidden');
+}
+
+function exchangeSupportToCoins() {
+  if (user.gender !== 'female') return showToast('هذه الميزة مخصصة لحسابات البنات فقط');
+  const amt = user.supportReceived || 0;
+  if (amt <= 0) return showToast('لا يوجد رصيد دعم للاستبدال حالياً');
+  user.coins = (user.coins || 0) + amt;
+  user.supportReceived = 0;
+  saveUser();
+  closeModal('salaryModal');
+  showToast(`💎 تم استبدال ${amt.toLocaleString('en-US')} إلى عملات شراء في محفظتك!`);
+}
+
+async function submitSalaryWithdraw() {
+  const method = document.getElementById('wdMethod').value;
+  const details = document.getElementById('wdDetails').value.trim();
+  if (!details) return showToast('أدخلي بيانات الاستلام أولاً');
+  const res = await fetch('/api/salary/withdraw', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      uid: user.uid, name: user.name, contact: user.contact,
+      gender: user.gender, grossSupport: user.supportReceived || 0,
+      method, details
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) return showToast(data.error || 'تعذر إرسال الطلب');
+  user.supportReceived = 0;
+  saveUser();
+  closeModal('salaryModal');
+  showToast(`✅ تم إرسال طلب سحب راتب بقيمة $${data.withdrawal.netUsd} للإدارة!`);
+}
+
 function openAuthModal() { document.getElementById('authModal').classList.remove('hidden'); }
+let regGenderVal = 'male';
 function setAuthMode(m) {
   authMode = m;
   document.getElementById('authTabLogin').classList.toggle('active', m === 'login');
   document.getElementById('authTabReg').classList.toggle('active', m === 'register');
-  document.getElementById('authName').classList.toggle('hidden', m === 'login');
+  document.getElementById('loginPane').classList.toggle('hidden', m !== 'login');
+  document.getElementById('registerPane').classList.toggle('hidden', m !== 'register');
+  if (m === 'register') goRegStep(1);
 }
-async function submitAuth() {
-  const contact = document.getElementById('authContact').value.trim();
-  const password = document.getElementById('authPass').value;
-  const name = document.getElementById('authName').value.trim();
-  const url = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
-  const res = await fetch(url, {
+function pickRegGender(g) {
+  regGenderVal = g;
+  document.getElementById('btnGenMale').style.borderColor = g === 'male' ? '#38bdf8' : 'rgba(255,255,255,0.15)';
+  document.getElementById('btnGenMale').style.background = g === 'male' ? 'rgba(56,189,248,0.28)' : 'rgba(255,255,255,0.08)';
+  document.getElementById('btnGenFemale').style.borderColor = g === 'female' ? '#ec4899' : 'rgba(255,255,255,0.15)';
+  document.getElementById('btnGenFemale').style.background = g === 'female' ? 'rgba(236,72,153,0.28)' : 'rgba(255,255,255,0.08)';
+}
+function goRegStep(step) {
+  if (step === 2) {
+    const c = document.getElementById('regContact').value.trim();
+    const p = document.getElementById('regPass').value;
+    if (!c || p.length < 4) return showToast('أدخل البريد أو الهاتف وكلمة مرور (4 أحرف على الأقل)');
+  }
+  const labels = {
+    1: 'الخطوة 1 من 4: البريد أو الهاتف',
+    2: 'الخطوة 2 من 4: ذكر أو أنثى',
+    3: 'الخطوة 3 من 4: المواليد',
+    4: 'الخطوة 4 من 4: الدولة'
+  };
+  const dots = { 1: '● ○ ○ ○', 2: '✓ ● ○ ○', 3: '✓ ✓ ● ○', 4: '✓ ✓ ✓ ●' };
+  document.getElementById('regStepLabel').textContent = labels[step];
+  document.getElementById('regDots').textContent = dots[step];
+  [1, 2, 3, 4].forEach(i => document.getElementById('regStep' + i).classList.toggle('hidden', i !== step));
+}
+async function submitLogin() {
+  const contact = document.getElementById('loginContact').value.trim();
+  const password = document.getElementById('loginPass').value;
+  const res = await fetch('/api/auth/login', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ contact, password, name })
+    body: JSON.stringify({ contact, password })
   });
   const data = await res.json();
-  if (!res.ok) return showToast(data.error || 'خطأ في التسجيل');
+  if (!res.ok) return showToast(data.error || 'بيانات الدخول غير صحيحة');
+  applyAuthUser(data);
+}
+async function submitRegister() {
+  const contact = document.getElementById('regContact').value.trim();
+  const password = document.getElementById('regPass').value;
+  const dob = document.getElementById('regDob').value;
+  const country = document.getElementById('regCountry').value;
+  const name = contact.includes('@') ? contact.split('@')[0] : ('مستخدم_' + contact.slice(-4));
+  const res = await fetch('/api/auth/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contact, password, name, gender: regGenderVal, dob, country })
+  });
+  const data = await res.json();
+  if (!res.ok) return showToast(data.error || 'تعذر إنشاء الحساب');
+  applyAuthUser(data);
+}
+function applyAuthUser(data) {
   user.uid = data.uid || user.uid;
+  user.gender = data.gender || user.gender || 'male';
+  user.dob = data.dob || user.dob || '';
+  user.country = data.country || user.country || '';
   user.verified = Boolean(data.verified);
   user.name = data.name;
   user.contact = data.contact;
