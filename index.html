@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07050f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>سول شات | Soul Chat</title>
+  <link id="favicon-link" rel="icon" type="image/jpeg" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23221445%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2307050f%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22gold%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff0b8%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23dfb44f%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239a6b17%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gem%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23c4b5fd%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%237c3aed%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cpath%20d%3D%22M76%2026A40%2040%200%201%200%2092%2098A31%2031%200%201%201%2076%2026Z%22%20fill%3D%22url%28%23gold%29%22%2F%3E%3Cellipse%20cx%3D%2264%22%20cy%3D%2264%22%20rx%3D%2250%22%20ry%3D%2219%22%20transform%3D%22rotate%28-24%2064%2064%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gold%29%22%20stroke-width%3D%225.5%22%2F%3E%3Cpolygon%20points%3D%2275%2C38%2086%2C50%2075%2C65%2064%2C50%22%20fill%3D%22url%28%23gem%29%22%20opacity%3D%220.92%22%2F%3E%3Cpolygon%20points%3D%2284%2C66%2092%2C75%2084%2C86%2076%2C75%22%20fill%3D%22%2360a5fa%22%20opacity%3D%220.88%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2240%22%20r%3D%222.2%22%20fill%3D%22%23fff0b8%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2242%22%20r%3D%221.8%22%20fill%3D%22%23c4b5fd%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #05030b;
+      --bg-velvet: #0b0717;
+      --bg-surface: rgba(20, 14, 38, 0.78);
+      --bg-surface-strong: rgba(24, 17, 45, 0.94);
+      --bg-glass: rgba(139, 92, 246, 0.08);
+      --bg-glass-blue: rgba(59, 130, 246, 0.09);
+
+      --gold-100: #fff3c4;
+      --gold-300: #f2cf70;
+      --gold-400: #dfb44f;
+      --gold-500: #c89b3c;
+      --gold-700: #8c661c;
+      --gold-grad: linear-gradient(135deg, #fff0b8 0%, #dfb44f 45%, #a47620 100%);
+      --violet-glow: #8b5cf6;
+      --blue-glow: #3b82f6;
+      --rose-accent: #f472b6;
+      --emerald-online: #34d399;
+
+      --text-primary: #f7f3ff;
+      --text-secondary: #b9aed4;
+      --text-muted: #7f749c;
+
+      --border-subtle: rgba(223, 180, 79, 0.14);
+      --border-violet: rgba(139, 92, 246, 0.24);
+      --border-gold: rgba(223, 180, 79, 0.42);
+
+      --shadow-card: 0 12px 34px rgba(2, 1, 8, 0.58), inset 0 1px 0 rgba(255, 243, 196, 0.07);
+      --shadow-gold: 0 6px 24px rgba(200, 155, 60, 0.28);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --nav-height: 70px;
+      --header-height: 62px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(109, 40, 217, 0.22), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 10%, rgba(37, 99, 235, 0.18), transparent 58%),
+        radial-gradient(ellipse 50% 35% at 50% 100%, rgba(200, 155, 60, 0.10), transparent 65%);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* App Shell optimized for Android 360px+ & desktop centered preview */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(11, 7, 23, 0.96) 0%, rgba(6, 4, 14, 0.98) 100%);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(223, 180, 79, 0.10);
+      overflow-x: hidden;
+    }
+
+    /* Subtle velvet starlight dust */
+    .app-shell::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 18%, rgba(255, 240, 184, 0.55), transparent),
+        radial-gradient(1px 1px at 78% 12%, rgba(167, 139, 250, 0.6), transparent),
+        radial-gradient(1.2px 1.2px at 42% 36%, rgba(96, 165, 250, 0.45), transparent),
+        radial-gradient(1px 1px at 88% 48%, rgba(242, 207, 112, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 22% 72%, rgba(139, 92, 246, 0.4), transparent),
+        radial-gradient(1px 1px at 66% 84%, rgba(255, 240, 184, 0.4), transparent);
+      z-index: 0;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: calc(var(--header-height) + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(9, 6, 19, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      padding: 1.5px;
+      background: var(--gold-grad);
+      box-shadow: 0 0 18px rgba(223, 180, 79, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10.5px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-online);
+      box-shadow: 0 0 8px var(--emerald-online);
+      flex-shrink: 0;
+    }
+
+    .status-dot.supabase-on {
+      background: var(--gold-300);
+      box-shadow: 0 0 8px var(--gold-300);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-gold);
+      background: rgba(223, 180, 79, 0.10);
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-300);
+      box-shadow: 0 0 6px var(--gold-300);
+    }
+
+    /* Main Content */
+    .app-main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      padding: 14px 14px calc(var(--nav-height) + env(safe-area-inset-bottom) + 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlideUp 0.26s ease;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .glass-card.violet-tint {
+      border-color: var(--border-violet);
+      background: linear-gradient(155deg, rgba(45, 22, 85, 0.56), rgba(16, 12, 34, 0.86));
+    }
+
+    .glass-card.gold-tint {
+      border-color: var(--border-gold);
+      background: linear-gradient(145deg, rgba(84, 58, 16, 0.36), rgba(16, 11, 30, 0.90));
+    }
+
+    /* Horizontal Scroll Pills (No Clipping / No Wrap) */
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill.active {
+      color: #160e02;
+      background: var(--gold-grad);
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(223, 180, 79, 0.25);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-title .icon-svg {
+      color: var(--gold-300);
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--gold-grad);
+      color: #180f02;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: var(--shadow-gold);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:active { transform: scale(0.96); }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border-violet);
+      background: rgba(139, 92, 246, 0.12);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-glass:active { transform: scale(0.96); }
+    .btn-glass:hover {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: var(--border-gold);
+    }
+
+    /* SVG Icon Defaults */
+    .icon-svg {
+      width: 19px;
+      height: 19px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-xs { width: 13px; height: 13px; }
+    .icon-lg { width: 22px; height: 22px; }
+
+    /* ================== TAB 1: PLANET ORBIT ================== */
+    .orbit-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.96;
+      max-height: 360px;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.26) 0%, rgba(37, 99, 235, 0.12) 38%, rgba(7, 5, 16, 0.94) 76%);
+      border: 1px solid var(--border-gold);
+      box-shadow: inset 0 0 60px rgba(139, 92, 246, 0.18), 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .orbit-ring.r1 {
+      width: 44%;
+      aspect-ratio: 1;
+      border: 1px dashed rgba(242, 207, 112, 0.35);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .orbit-ring.r2 {
+      width: 72%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.14);
+    }
+
+    .orbit-ring.r3 {
+      width: 96%;
+      aspect-ratio: 1;
+      border: 1px dashed rgba(59, 130, 246, 0.26);
+      animation: spinReverse 38s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: translate(-50%, -50%) rotate(360deg); }
+      to { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+
+    .orbit-stage.scanning .orbit-ring.r1 { animation-duration: 2.2s; }
+    .orbit-stage.scanning .orbit-ring.r3 { animation-duration: 3.1s; }
+
+    .orbit-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--gold-grad);
+      box-shadow:
+        0 0 36px rgba(223, 180, 79, 0.45),
+        0 0 70px rgba(139, 92, 246, 0.32);
+      z-index: 4;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .orbit-core:active { transform: translate(-50%, -50%) scale(0.94); }
+
+    .orbit-core img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .orbit-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      z-index: 6;
+      transition: transform 0.2s ease;
+    }
+
+    .orbit-node:active { transform: translate(-50%, -50%) scale(0.92); }
+
+    .node-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      border: 2px solid var(--gold-300);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 14px rgba(139, 92, 246, 0.35);
+      position: relative;
+    }
+
+    .node-avatar::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald-online);
+      border: 2px solid #0b0717;
+    }
+
+    .node-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(12, 8, 25, 0.85);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .orbit-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .soul-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .soul-mini-card {
+      background: rgba(20, 14, 38, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .soul-mini-card:hover { border-color: var(--border-gold); }
+    .soul-mini-card:active { transform: scale(0.98); }
+
+    .soul-mini-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(242, 207, 112, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-circle.lg { width: 58px; height: 58px; font-size: 20px; border-width: 2px; }
+    .avatar-circle.sm { width: 32px; height: 32px; font-size: 12px; }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      color: #ddd6fe;
+      white-space: nowrap;
+    }
+
+    .badge-chip.gold {
+      background: rgba(223, 180, 79, 0.14);
+      border-color: rgba(223, 180, 79, 0.35);
+      color: var(--gold-100);
+    }
+
+    .badge-chip.blue {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.32);
+      color: #bfdbfe;
+    }
+
+    /* ================== TAB 2: PARTY ROOMS ================== */
+    .room-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .room-card:hover { border-color: var(--border-gold); }
+    .room-card:active { transform: scale(0.99); }
+
+    .room-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .room-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(200, 155, 60, 0.18);
+      border: 1px solid rgba(242, 207, 112, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+
+    .live-bars span {
+      width: 2.5px;
+      background: var(--gold-300);
+      border-radius: 2px;
+      animation: eq 0.9s ease-in-out infinite alternate;
+    }
+
+    .live-bars span:nth-child(2) { animation-delay: 0.22s; height: 10px; }
+    .live-bars span:nth-child(3) { animation-delay: 0.45s; height: 6px; }
+    .live-bars span:nth-child(1) { height: 5px; }
+
+    @keyframes eq {
+      from { transform: scaleY(0.4); }
+      to { transform: scaleY(1); }
+    }
+
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-stack .avatar-circle.sm {
+      margin-left: -8px;
+      border: 2px solid #120d24;
+    }
+
+    /* ================== TAB 3: POSTS FEED ================== */
+    .post-card {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .post-author-name {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .post-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .post-body {
+      font-size: 13.5px;
+      color: #ede9fe;
+      line-height: 1.65;
+    }
+
+    .post-media-banner {
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 92px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .action-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+    .action-btn.liked { color: var(--rose-accent); }
+    .action-btn.saved { color: var(--gold-300); }
+
+    /* ================== TAB 4: MESSAGES ================== */
+    .chat-list-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .chat-list-item.official {
+      border-color: var(--border-gold);
+      background: linear-gradient(135deg, rgba(84, 58, 16, 0.34), rgba(20, 14, 38, 0.90));
+    }
+
+    .chat-list-item:active { transform: scale(0.985); }
+
+    .chat-list-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-list-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .chat-name {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chat-preview {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .unread-pill {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold-grad);
+      color: #160e02;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Fullscreen Chat Drawer inside App Shell */
+    .chat-drawer {
+      position: fixed;
+      inset: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      background: var(--bg-velvet);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+    }
+
+    .chat-drawer.open { display: flex; animation: fadeSlideUp 0.2s ease; }
+
+    .chat-drawer-header {
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      background: rgba(11, 7, 23, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(18px);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-image: radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.12), transparent 60%);
+    }
+
+    .msg-bubble {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .msg-bubble.incoming {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-violet);
+      border-bottom-right-radius: 5px;
+      color: var(--text-primary);
+    }
+
+    .msg-bubble.outgoing {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(223, 180, 79, 0.28), rgba(139, 92, 246, 0.32));
+      border: 1px solid var(--border-gold);
+      border-bottom-left-radius: 5px;
+      color: #fff;
+    }
+
+    .msg-time {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chat-input-bar {
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(11, 7, 23, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .text-input:focus, .text-area:focus {
+      border-color: var(--gold-300);
+    }
+
+    /* ================== TAB 5: PROFILE ================== */
+    .profile-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 18px 14px;
+    }
+
+    .stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-300);
+    }
+
+    .stat-lbl {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .setting-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .setting-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .setting-icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid var(--border-violet);
+      color: var(--gold-300);
+      flex-shrink: 0;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.on {
+      background: var(--gold-grad);
+      border-color: transparent;
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(-20px);
+      background: #160e02;
+    }
+
+    /* 50 SVG Icon Library Showcase Grid */
+    .svg-library-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .svg-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--gold-300);
+      font-size: 9px;
+      text-align: center;
+    }
+
+    .svg-tile span {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Bottom Navigation Bar (Android Tuned, Zero Clip/Wrap) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding: 6px 8px env(safe-area-inset-bottom);
+      background: rgba(8, 5, 17, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: center;
+      z-index: 45;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-item .nav-icon-wrap {
+      width: 34px;
+      height: 26px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: var(--gold-300);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(223, 180, 79, 0.16);
+      border: 1px solid rgba(223, 180, 79, 0.34);
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(223, 180, 79, 0.22);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 3px;
+      left: calc(50% - 19px);
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold-grad);
+      color: #160e02;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals / Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 2, 8, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #161029 0%, #0b0717 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    .modal-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(242, 207, 112, 0.35);
+      margin: 0 auto 2px;
+    }
+
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .speaker-seat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .speaker-ring {
+      padding: 3px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+
+    .speaker-ring.speaking {
+      border-color: var(--gold-300);
+      box-shadow: 0 0 18px rgba(242, 207, 112, 0.45);
+      animation: pulseGold 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 8px rgba(242, 207, 112, 0.3); }
+      50% { box-shadow: 0 0 22px rgba(242, 207, 112, 0.65); }
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background: #06040d;
+      border: 1px solid var(--border-violet);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #ddd6fe;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(var(--header-height) + env(safe-area-inset-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: rgba(18, 12, 34, 0.96);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-100);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Extra narrow Android adjustments */
+    @media (max-width: 375px) {
+      .app-main { padding-left: 10px; padding-right: 10px; }
+      .nav-item { font-size: 10px; }
+      .svg-library-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo-wrap">
+          <img id="header-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23221445%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2307050f%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22gold%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff0b8%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23dfb44f%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239a6b17%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gem%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23c4b5fd%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%237c3aed%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cpath%20d%3D%22M76%2026A40%2040%200%201%200%2092%2098A31%2031%200%201%201%2076%2026Z%22%20fill%3D%22url%28%23gold%29%22%2F%3E%3Cellipse%20cx%3D%2264%22%20cy%3D%2264%22%20rx%3D%2250%22%20ry%3D%2219%22%20transform%3D%22rotate%28-24%2064%2064%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gold%29%22%20stroke-width%3D%225.5%22%2F%3E%3Cpolygon%20points%3D%2275%2C38%2086%2C50%2075%2C65%2064%2C50%22%20fill%3D%22url%28%23gem%29%22%20opacity%3D%220.92%22%2F%3E%3Cpolygon%20points%3D%2284%2C66%2092%2C75%2084%2C86%2076%2C75%22%20fill%3D%22%2360a5fa%22%20opacity%3D%220.88%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2240%22%20r%3D%222.2%22%20fill%3D%22%23fff0b8%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2242%22%20r%3D%221.8%22%20fill%3D%22%23c4b5fd%22%2F%3E%3C%2Fsvg%3E" alt="شعار سول شات" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">سول شات</span>
+          <span class="brand-sub">
+            <span class="status-dot" id="header-status-dot"></span>
+            <span id="header-status-text">متصل • وضع المعاينة</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-search-open" aria-label="بحث"></button>
+        <button class="icon-btn" id="btn-notif-open" aria-label="الإشعارات">
+          <span class="notif-badge" id="notif-dot"></span>
+        </button>
+        <button class="icon-btn" id="btn-supabase-shortcut" aria-label="إعداد Supabase"></button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Tab 1: الكوكب -->
+      <section class="tab-panel active" id="tab-planet" aria-label="الكوكب">
+        <div class="pill-row" id="orbit-filter-row"></div>
+
+        <div class="orbit-stage" id="orbit-stage">
+          <div class="orbit-ring r3"></div>
+          <div class="orbit-ring r2"></div>
+          <div class="orbit-ring r1"></div>
+
+          <button class="orbit-core" id="orbit-core-btn" title="مدار سول شات">
+            <img id="orbit-core-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23221445%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2307050f%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22gold%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff0b8%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23dfb44f%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239a6b17%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gem%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23c4b5fd%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%237c3aed%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cpath%20d%3D%22M76%2026A40%2040%200%201%200%2092%2098A31%2031%200%201%201%2076%2026Z%22%20fill%3D%22url%28%23gold%29%22%2F%3E%3Cellipse%20cx%3D%2264%22%20cy%3D%2264%22%20rx%3D%2250%22%20ry%3D%2219%22%20transform%3D%22rotate%28-24%2064%2064%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gold%29%22%20stroke-width%3D%225.5%22%2F%3E%3Cpolygon%20points%3D%2275%2C38%2086%2C50%2075%2C65%2064%2C50%22%20fill%3D%22url%28%23gem%29%22%20opacity%3D%220.92%22%2F%3E%3Cpolygon%20points%3D%2284%2C66%2092%2C75%2084%2C86%2076%2C75%22%20fill%3D%22%2360a5fa%22%20opacity%3D%220.88%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2240%22%20r%3D%222.2%22%20fill%3D%22%23fff0b8%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2242%22%20r%3D%221.8%22%20fill%3D%22%23c4b5fd%22%2F%3E%3C%2Fsvg%3E" alt="سول شات" />
+          </button>
+
+          <div id="orbit-nodes-layer"></div>
+        </div>
+
+        <div class="orbit-cta-row">
+          <button class="btn-gold" id="btn-orbit-scan"></button>
+          <button class="btn-glass" id="btn-instant-match"></button>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title" id="heading-nearby-souls"></h2>
+          <span class="badge-chip gold" id="online-count-badge">6 متصلون</span>
+        </div>
+        <div class="soul-grid" id="soul-grid"></div>
+      </section>
+
+      <!-- Tab 2: حفلة -->
+      <section class="tab-panel" id="tab-party" aria-label="حفلة">
+        <div class="glass-card gold-tint" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-size:14px;font-weight:800;color:var(--gold-100);">حفلات سول شات المباشرة</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">غرف صوتية مخملية للموسيقى والسوالف والألعاب</div>
+          </div>
+          <button class="btn-gold" id="btn-new-room"></button>
+        </div>
+
+        <div class="pill-row" id="room-filter-row"></div>
+        <div id="rooms-list" style="display:flex;flex-direction:column;gap:11px;"></div>
+      </section>
+
+      <!-- Tab 3: المنشورات -->
+      <section class="tab-panel" id="tab-feed" aria-label="المنشورات">
+        <div class="glass-card violet-tint" style="display:flex;align-items:center;gap:10px;">
+          <div class="avatar-circle sm" id="feed-compose-avatar" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);"></div>
+          <button class="btn-glass" id="btn-open-composer" style="flex:1;justify-content:flex-start;color:var(--text-secondary);"></button>
+        </div>
+
+        <div id="feed-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </section>
+
+      <!-- Tab 4: رسائل -->
+      <section class="tab-panel" id="tab-messages" aria-label="رسائل">
+        <div class="section-head">
+          <h2 class="section-title" id="heading-messages"></h2>
+          <span class="badge-chip blue" id="messages-encrypted-badge"></span>
+        </div>
+        <div id="chats-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+
+      <!-- Tab 5: أنت -->
+      <section class="tab-panel" id="tab-profile" aria-label="أنت">
+        <div class="glass-card gold-tint profile-hero">
+          <div class="avatar-circle lg" id="profile-avatar" style="background:linear-gradient(135deg,#6d28d9,#2563eb);"></div>
+          <div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:5px;">
+              <span style="font-size:17px;font-weight:800;" id="profile-name-disp"></span>
+              <span id="profile-verified-slot"></span>
+            </div>
+            <div style="font-size:11.5px;color:var(--gold-300);" id="profile-handle-disp"></div>
+          </div>
+          <p style="font-size:12.5px;color:var(--text-secondary);max-width:340px;" id="profile-bio-disp"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" id="profile-badges-row"></div>
+          <div class="stats-grid" id="profile-stats-grid"></div>
+          <button class="btn-glass" id="btn-edit-profile" style="width:100%;margin-top:4px;"></button>
+        </div>
+
+        <div class="glass-card">
+          <h3 class="section-title" id="heading-settings" style="margin-bottom:4px;"></h3>
+          <div id="settings-list"></div>
+        </div>
+
+        <div class="glass-card violet-tint" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="section-head">
+            <h3 class="section-title" id="heading-icons-lib"></h3>
+            <span class="badge-chip gold">50 / 50 SVG</span>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-secondary);">جميع الإيموجي التقليدية استبدلت بمجموعة متناسقة من 50 أيقونة SVG مخصصة بالذهب السائل والمخمل الليلي.</p>
+          <button class="btn-glass" id="btn-toggle-icons-grid" style="width:100%;"></button>
+          <div class="svg-library-grid" id="svg-library-grid" style="display:none;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (5 Tabs) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل الرئيسي"></nav>
+  </div>
+
+  <!-- Fullscreen Chat Drawer -->
+  <div class="chat-drawer" id="chat-drawer">
+    <div class="chat-drawer-header">
+      <button class="icon-btn" id="btn-chat-back" aria-label="رجوع"></button>
+      <div class="avatar-circle sm" id="chat-drawer-avatar"></div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;" id="chat-drawer-name"></div>
+        <div style="font-size:10.5px;color:var(--emerald-online);" id="chat-drawer-status">متصل الآن</div>
+      </div>
+      <button class="icon-btn" id="btn-chat-call" aria-label="اتصال صوتي"></button>
+      <button class="icon-btn" id="btn-chat-more" aria-label="المزيد"></button>
+    </div>
+    <div class="chat-messages" id="chat-messages-list"></div>
+    <div class="pill-row" id="chat-quick-chips" style="padding:6px 12px 2px;background:rgba(11,7,23,0.92);"></div>
+    <div class="chat-input-bar">
+      <button class="icon-btn" id="btn-chat-attach" aria-label="إرفاق"></button>
+      <input type="text" class="text-input" id="chat-input" placeholder="اكتب رسالتك هنا..." />
+      <button class="icon-btn" id="btn-chat-send" style="background:var(--gold-grad);color:#160e02;border:none;" aria-label="إرسال"></button>
+    </div>
+  </div>
+
+  <!-- Universal Modal Backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Supabase JS (optional; app runs seamlessly in preview without keys) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
+
+  <script>
+    /* =====================================================================
+       إعداد Supabase الجاهز للصق المباشر في StackBlitz
+       أضف فقط رابط مشروعك ومفتاح sb_publishable_... (بدون أي مفتاح سري)
+       ===================================================================== */
+    const SUPABASE_CONFIG = {
+      url: 'https://zsumugojabsystckcinb.supabase.co', // رابط مشروعك في Supabase
+      publishableKey: '', // مثال: sb_publishable_xxxxxxxxxxxxxxxxx
+    };
+
+    const OFFICIAL_LOGO_SRC = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23221445%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2307050f%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22gold%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fff0b8%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23dfb44f%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239a6b17%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gem%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23c4b5fd%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%237c3aed%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cpath%20d%3D%22M76%2026A40%2040%200%201%200%2092%2098A31%2031%200%201%201%2076%2026Z%22%20fill%3D%22url%28%23gold%29%22%2F%3E%3Cellipse%20cx%3D%2264%22%20cy%3D%2264%22%20rx%3D%2250%22%20ry%3D%2219%22%20transform%3D%22rotate%28-24%2064%2064%29%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gold%29%22%20stroke-width%3D%225.5%22%2F%3E%3Cpolygon%20points%3D%2275%2C38%2086%2C50%2075%2C65%2064%2C50%22%20fill%3D%22url%28%23gem%29%22%20opacity%3D%220.92%22%2F%3E%3Cpolygon%20points%3D%2284%2C66%2092%2C75%2084%2C86%2076%2C75%22%20fill%3D%22%2360a5fa%22%20opacity%3D%220.88%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2240%22%20r%3D%222.2%22%20fill%3D%22%23fff0b8%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2242%22%20r%3D%221.8%22%20fill%3D%22%23c4b5fd%22%2F%3E%3C%2Fsvg%3E';
+
+    /* =====================================================================
+       50 أيقونة SVG مخصصة متناسقة (بدلاً من الإيموجي التقليدية بالكامل)
+       ===================================================================== */
+    const ICONS = {
+      // 1-10: Navigation & Core
+      planet: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10.5" ry="4" transform="rotate(-22 12 12)"/></svg>`,
+      party: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+      feed: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>`,
+      messages: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+      profile: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`,
+      search: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+      bell: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+      settings: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+      verified: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="currentColor" style="color:#f2cf70;"><path d="M12 2l2.3 2 3-.1 1.1 2.8 2.8 1.1-.1 3L23 13l-2 2.3.1 3-2.8 1.1-1.1 2.8-3-.1L12 24l-2.3-2-3 .1-1.1-2.8-2.8-1.1.1-3L1 13l2-2.3-.1-3 2.8-1.1 1.1-2.8 3 .1L12 2zm-1.1 13.7l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>`,
+      sparkles: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.8L18.4 9.4l-4.8 1.6L12 15.8l-1.6-4.8L5.6 9.4l4.8-1.6L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>`,
+
+      // 11-18: Orbit & Discovery
+      radar: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6.2-6.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>`,
+      compass: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.2 13.2 8.5 15.5 10.8 10.8 15.5 8.5"/></svg>`,
+      filter: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg>`,
+      wave: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 1 0-4 0"/><path d="M14 10V4a2 2 0 1 0-4 0v6"/><path d="M10 10.5V6a2 2 0 1 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-6.5-3.4L3 14.5a2 2 0 0 1 3.3-2.3L7 13"/></svg>`,
+      orbitRing: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(28 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+      pin: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      bolt: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      refresh: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`,
+
+      // 19-27: Party / Live Rooms
+      mic: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>`,
+      micOff: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M9 9v3a3 3 0 0 0 5.1 2.1"/><path d="M15 9.3V5a3 3 0 0 0-5.9-.7"/><path d="M17 16.9A7 7 0 0 1 5 12v-2M19 10v2a7 7 0 0 1-.1 1.2M12 19v3M8 22h8"/></svg>`,
+      headphones: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+      music: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>`,
+      game: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>`,
+      coffee: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>`,
+      crown: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18l2-11 5 4 3-6 3 6 5-4 2 11H2z"/></svg>`,
+      users: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      gift: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>`,
+
+      // 28-36: Posts & Engagement
+      heart: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+      heartFill: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+      comment: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      share: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`,
+      bookmark: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+      camera: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+      image: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`,
+      feather: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><path d="M16 8L2 22M17.5 15H9"/></svg>`,
+      flame: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 1-5 1-7z"/></svg>`,
+
+      // 37-43: Messaging
+      send: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+      checkDouble: `<svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L7 17l-4-4"/><path d="M22 10l-7.5 7.5L13 16"/></svg>`,
+      paperclip: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>`,
+      lock: `<svg class="icon-svg icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+      back: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`,
+      phone: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>`,
+      more: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>`,
+
+      // 44-50: Profile, Luxury & Supabase
+      gem: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg>`,
+      star: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>`,
+      shield: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      moon: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>`,
+      database: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+      copy: `<svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      logout: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`
+    };
+
+    /* =====================================================================
+       بيانات التطبيق التفاعلية (تعمل فوراً وتدعم الترقية عبر Supabase)
+       ===================================================================== */
+    const state = {
+      activeTab: 'planet',
+      orbitFilter: 'الكل',
+      roomFilter: 'الكل',
+      activeChatId: null,
+      activeRoomId: null,
+      roomMicOn: true,
+      iconsExpanded: false,
+      notifUnread: true,
+      supabaseClient: null,
+      supabaseConnected: false,
+      settings: {
+        velvetGlow: true,
+        pushNotifs: true,
+        ghostMode: false
+      },
+      profile: {
+        name: 'أمير الليل',
+        handle: '@soul_amir',
+        city: 'حلب',
+        bio: 'أحب السهرات الهادئة، الموسيقى الكلاسيكية، والحوارات العميقة تحت سماء المخمل الليلي.',
+        initials: 'أم',
+        stars: 420
+      },
+      souls: [
+        { id: 's1', name: 'سارة', initials: 'سا', city: 'دمشق', mood: 'موسيقى', bio: 'عازفة بيانو وأبحث عن أصدقاء يشاركونني ذوق الليل.', grad: 'linear-gradient(135deg,#7c3aed,#2563eb)', x: 20, y: 24, distance: 'قريب' },
+        { id: 's2', name: 'كريم', initials: 'كر', city: 'بيروت', mood: 'حوار عميق', bio: 'مصمم واجهات ومهتم بالفضاء والفلسفة.', grad: 'linear-gradient(135deg,#c89b3c,#6d28d9)', x: 80, y: 26, distance: 'قريب' },
+        { id: 's3', name: 'ليلى', initials: 'لي', city: 'عمان', mood: 'سهر', bio: 'قهوة متأخرة، كتب قصيرة، وسوالف لطيفة.', grad: 'linear-gradient(135deg,#2563eb,#9333ea)', x: 16, y: 68, distance: 'متصل' },
+        { id: 's4', name: 'يوسف', initials: 'يو', city: 'حلب', mood: 'قريبون', bio: 'تصوير ليلي ورحلات استكشاف هادئة.', grad: 'linear-gradient(135deg,#8b5cf6,#d97706)', x: 82, y: 70, distance: 'قريبون' },
+        { id: 's5', name: 'نور', initials: 'نو', city: 'القاهرة', mood: 'موسيقى', bio: 'مختارات جاز وشرقي هادئ كل مساء.', grad: 'linear-gradient(135deg,#4f46e5,#db2777)', x: 50, y: 14, distance: 'متصل' },
+        { id: 's6', name: 'طارق', initials: 'طا', city: 'دبي', mood: 'سهر', bio: 'تطوير تطبيقات ومشاركة أفكار إبداعية.', grad: 'linear-gradient(135deg,#0284c7,#7c3aed)', x: 50, y: 86, distance: 'متصل' }
+      ],
+      rooms: [
+        {
+          id: 'r1',
+          title: 'سهرة المخمل والذهب • موسيقى هادئة',
+          category: 'موسيقى',
+          host: 'سارة',
+          listeners: 28,
+          gifts: 14,
+          speakers: [
+            { name: 'سارة', initials: 'سا', isHost: true, speaking: true, grad: 'linear-gradient(135deg,#7c3aed,#2563eb)' },
+            { name: 'نور', initials: 'نو', isHost: false, speaking: false, grad: 'linear-gradient(135deg,#4f46e5,#db2777)' },
+            { name: 'كريم', initials: 'كر', isHost: false, speaking: true, grad: 'linear-gradient(135deg,#c89b3c,#6d28d9)' }
+          ],
+          log: ['مرحباً بكم في سهرة المخمل والذهب', 'شاركونا مقطوعتكم المفضلة لهذه الليلة']
+        },
+        {
+          id: 'r2',
+          title: 'ديوانية السوالف العميقة بعد منتصف الليل',
+          category: 'سوالف',
+          host: 'يوسف',
+          listeners: 19,
+          gifts: 7,
+          speakers: [
+            { name: 'يوسف', initials: 'يو', isHost: true, speaking: true, grad: 'linear-gradient(135deg,#8b5cf6,#d97706)' },
+            { name: 'ليلى', initials: 'لي', isHost: false, speaking: false, grad: 'linear-gradient(135deg,#2563eb,#9333ea)' }
+          ],
+          log: ['السؤال المفتوح الآن: ما هي أكثر عادة غيّرت هدوء يومك؟']
+        },
+        {
+          id: 'r3',
+          title: 'تحدي الألغاز والأسئلة السريعة',
+          category: 'ألعاب',
+          host: 'طارق',
+          listeners: 34,
+          gifts: 22,
+          speakers: [
+            { name: 'طارق', initials: 'طا', isHost: true, speaking: true, grad: 'linear-gradient(135deg,#0284c7,#7c3aed)' },
+            { name: 'سارة', initials: 'سا', isHost: false, speaking: false, grad: 'linear-gradient(135deg,#7c3aed,#2563eb)' }
+          ],
+          log: ['الجولة الثالثة ستبدأ خلال لحظات، استعدوا']
+        }
+      ],
+      posts: [
+        {
+          id: 'p1',
+          author: 'سول شات الرسمي',
+          handle: '@soulchat_official',
+          isOfficial: true,
+          time: 'الآن',
+          mood: 'تحديث',
+          body: 'أهلاً بكم في الإصدار الجديد من سول شات بتصميم المخمل الليلي والذهب السائل مع 50 أيقونة SVG مخصصة ودعم مباشر للربط عبر Supabase بمفتاحك العام فقط.',
+          bannerGrad: 'linear-gradient(135deg, rgba(84,58,16,0.65), rgba(76,29,149,0.65), rgba(30,58,138,0.65))',
+          bannerLabel: 'الهوية الرسمية الجديدة',
+          likes: 184,
+          liked: true,
+          saved: true,
+          comments: [
+            { author: 'سارة', text: 'التصميم فخم جداً والألوان متناسقة مع الشعار.' },
+            { author: 'كريم', text: 'إزالة الإيموجي واستبدالها بأيقونات SVG خطوة رائعة.' }
+          ]
+        },
+        {
+          id: 'p2',
+          author: 'سارة',
+          handle: '@sara_notes',
+          isOfficial: false,
+          time: 'منذ 18 دقيقة',
+          mood: 'موسيقى',
+          body: 'هل من أحد مستيقظ الآن؟ نرتب قائمة موسيقى هادئة لغرفة حفلة المساء، اكتبوا اقتراحاتكم في التعليقات.',
+          bannerGrad: 'linear-gradient(135deg, rgba(59,130,246,0.35), rgba(109,40,217,0.45))',
+          bannerLabel: 'قائمة المساء الموسيقية',
+          likes: 47,
+          liked: false,
+          saved: false,
+          comments: [
+            { author: 'نور', text: 'مقطوعات البيانو الكلاسيكي مع إيقاع خفيف ستكون مثالية.' }
+          ]
+        },
+        {
+          id: 'p3',
+          author: 'يوسف',
+          handle: '@yousef_lens',
+          isOfficial: false,
+          time: 'منذ ساعة',
+          mood: 'فكرة',
+          body: 'اللون الذهبي الدافئ فوق الخلفية الكحلية يمنح العين راحة عجيبة أثناء التصفح الليلي.',
+          bannerGrad: 'linear-gradient(135deg, rgba(200,155,60,0.32), rgba(20,14,38,0.88))',
+          bannerLabel: 'تجربة المخمل الليلي',
+          likes: 63,
+          liked: false,
+          saved: false,
+          comments: []
+        }
+      ],
+      chats: [
+        {
+          id: 'c_official',
+          name: 'سول شات الرسمي',
+          isOfficial: true,
+          verified: true,
+          status: 'الحساب الرسمي الموثق',
+          unread: 1,
+          grad: 'linear-gradient(135deg,#c89b3c,#6d28d9)',
+          messages: [
+            { from: 'them', text: 'مرحباً بك في سول شات. تم تفعيل التصميم المخملي والذهب السائل مع الأيقونات المخصصة الخمسين.', time: '04:40' },
+            { from: 'them', text: 'يمكنك ربط مشروع Supabase الخاص بك من تبويب أنت باستخدام الرابط ومفتاح sb_publishable_ فقط.', time: '04:42' }
+          ]
+        },
+        {
+          id: 's1',
+          name: 'سارة',
+          initials: 'سا',
+          isOfficial: false,
+          verified: true,
+          status: 'متصلة الآن',
+          unread: 2,
+          grad: 'linear-gradient(135deg,#7c3aed,#2563eb)',
+          messages: [
+            { from: 'them', text: 'أهلاً! غرفة الموسيقى ستفتح بعد قليل.', time: '04:15' },
+            { from: 'them', text: 'ما رأيك في إضافة فقرة طلبات المستمعين؟', time: '04:17' }
+          ]
+        },
+        {
+          id: 's2',
+          name: 'كريم',
+          initials: 'كر',
+          isOfficial: false,
+          verified: false,
+          status: 'متصل الآن',
+          unread: 0,
+          grad: 'linear-gradient(135deg,#c89b3c,#6d28d9)',
+          messages: [
+            { from: 'me', text: 'أعجبتني فكرة التصميم الجديدة للمدار.', time: '03:50' },
+            { from: 'them', text: 'شكراً لك! التباين بين البنفسجي والذهب طلع رائع فعلاً.', time: '03:52' }
+          ]
+        }
+      ],
+      notifications: [
+        { id: 'n1', icon: 'verified', title: 'رسالة من سول شات الرسمي', desc: 'تم اعتماد الهوية البصرية الجديدة للتطبيق.' },
+        { id: 'n2', icon: 'wave', title: 'لوّحت لك سارة في المدار', desc: 'منذ 5 دقائق • قرب الكوكب' },
+        { id: 'n3', icon: 'gift', title: 'هدية نجوم جديدة', desc: 'حصلت على 20 نجمة تفاعل في غرفة السهرة.' }
+      ]
+    };
+
+    /* =====================================================================
+       أدوات مساعدة آمنة (بدون alert/confirm ومع حماية localStorage)
+       ===================================================================== */
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (_) {}
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, iconName = 'sparkles') {
+      const el = document.getElementById('toast');
+      el.innerHTML = `${ICONS[iconName] || ICONS.sparkles}<span>${escapeHTML(msg)}</span>`;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('تم النسخ إلى الحافظة', 'copy'),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('تم النسخ إلى الحافظة', 'copy'); }
+      catch (_) { showToast('تعذر النسخ التلقائي', 'shield'); }
+      document.body.removeChild(ta);
+    }
+
+    function currentTimeStr() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const sheet = document.getElementById('modal-sheet');
+      sheet.innerHTML = `<div class="modal-handle"></div>${html}`;
+      backdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    /* =====================================================================
+       ربط Supabase الآمن بمفتاح sb_publishable_ فقط
+       ===================================================================== */
+    function initSupabase(url, key) {
+      const cleanUrl = (url || '').trim();
+      const cleanKey = (key || '').trim();
+      if (!cleanUrl || !cleanKey) {
+        state.supabaseClient = null;
+        state.supabaseConnected = false;
+        updateHeaderStatus();
+        return false;
+      }
+      if (!cleanKey.startsWith('sb_publishable_') && !cleanKey.startsWith('eyJ')) {
+        showToast('استخدم مفتاح sb_publishable_ العام فقط', 'shield');
+        return false;
+      }
+      try {
+        if (window.supabase && typeof window.supabase.createClient === 'function') {
+          state.supabaseClient = window.supabase.createClient(cleanUrl, cleanKey);
+          state.supabaseConnected = true;
+          safeStorageSet('soulchat_sb_url', cleanUrl);
+          safeStorageSet('soulchat_sb_key', cleanKey);
+          updateHeaderStatus();
+          showToast('تم تهيئة اتصال Supabase بنجاح', 'database');
+          return true;
+        }
+      } catch (_) {
+        state.supabaseConnected = false;
+      }
+      updateHeaderStatus();
+      return false;
+    }
+
+    function updateHeaderStatus() {
+      const dot = document.getElementById('header-status-dot');
+      const txt = document.getElementById('header-status-text');
+      if (state.supabaseConnected) {
+        dot.classList.add('supabase-on');
+        txt.textContent = 'متصل عبر Supabase';
+      } else {
+        dot.classList.remove('supabase-on');
+        txt.textContent = 'متصل • وضع المعاينة';
+      }
+    }
+
+    /* =====================================================================
+       التهيئة الثابتة لعناصر الرأس والتبويبات الخمسة
+       ===================================================================== */
+    function initChrome() {
+      document.getElementById('btn-search-open').innerHTML = ICONS.search;
+      document.getElementById('btn-notif-open').insertAdjacentHTML('beforeend', ICONS.bell);
+      document.getElementById('btn-supabase-shortcut').innerHTML = ICONS.database;
+
+      document.getElementById('btn-orbit-scan').innerHTML = `${ICONS.radar}<span>مسح المدار</span>`;
+      document.getElementById('btn-instant-match').innerHTML = `${ICONS.bolt}<span>مطابقة فورية</span>`;
+      document.getElementById('heading-nearby-souls').innerHTML = `${ICONS.compass}<span>أرواح في مدارك</span>`;
+
+      document.getElementById('btn-new-room').innerHTML = `${ICONS.mic}<span>غرفة جديدة</span>`;
+      document.getElementById('btn-open-composer').innerHTML = `${ICONS.feather}<span>شارك لحظة أو فكرة في سول شات...</span>`;
+      document.getElementById('heading-messages').innerHTML = `${ICONS.messages}<span>المحادثات</span>`;
+      document.getElementById('messages-encrypted-badge').innerHTML = `${ICONS.lock}<span>حماية خاصة</span>`;
+
+      document.getElementById('btn-edit-profile').innerHTML = `${ICONS.settings}<span>تعديل الملف الشخصي</span>`;
+      document.getElementById('heading-settings').innerHTML = `${ICONS.shield}<span>الإعدادات والاتصال</span>`;
+      document.getElementById('heading-icons-lib').innerHTML = `${ICONS.gem}<span>مكتبة أيقونات SVG المخصصة</span>`;
+
+      document.getElementById('btn-chat-back').innerHTML = ICONS.back;
+      document.getElementById('btn-chat-call').innerHTML = ICONS.phone;
+      document.getElementById('btn-chat-more').innerHTML = ICONS.more;
+      document.getElementById('btn-chat-attach').innerHTML = ICONS.paperclip;
+      document.getElementById('btn-chat-send').innerHTML = ICONS.send;
+
+      // Render 5-tab bottom navigation
+      renderBottomNav();
+    }
+
+    function renderBottomNav() {
+      const totalUnread = state.chats.reduce((sum, c) => sum + (c.unread || 0), 0);
+      const navItems = [
+        { id: 'planet', label: 'الكوكب', icon: 'planet' },
+        { id: 'party', label: 'حفلة', icon: 'party' },
+        { id: 'feed', label: 'المنشورات', icon: 'feed' },
+        { id: 'messages', label: 'رسائل', icon: 'messages', badge: totalUnread },
+        { id: 'profile', label: 'أنت', icon: 'profile' }
+      ];
+      const nav = document.getElementById('bottom-nav');
+      nav.innerHTML = navItems.map(item => `
+        <button class="nav-item ${state.activeTab === item.id ? 'active' : ''}" data-tab="${item.id}" type="button">
+          ${item.badge ? `<span class="nav-badge">${item.badge}</span>` : ''}
+          <span class="nav-icon-wrap">${ICONS[item.icon]}</span>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+
+      nav.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
+      renderBottomNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       تبويب 1: الكوكب (المدار)
+       ===================================================================== */
+    function renderPlanet() {
+      const filters = [
+        { id: 'الكل', icon: 'orbitRing' },
+        { id: 'قريبون', icon: 'pin' },
+        { id: 'موسيقى', icon: 'music' },
+        { id: 'حوار عميق', icon: 'coffee' },
+        { id: 'سهر', icon: 'moon' }
+      ];
+      const row = document.getElementById('orbit-filter-row');
+      row.innerHTML = filters.map(f => `
+        <button class="filter-pill ${state.orbitFilter === f.id ? 'active' : ''}" data-filter="${f.id}">
+          ${ICONS[f.icon]}
+          <span>${f.id}</span>
+        </button>
+      `).join('');
+      row.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.orbitFilter = btn.dataset.filter;
+          renderPlanet();
+        });
+      });
+
+      const filtered = state.orbitFilter === 'الكل'
+        ? state.souls
+        : state.souls.filter(s => s.mood === state.orbitFilter || s.distance === state.orbitFilter);
+
+      const nodesLayer = document.getElementById('orbit-nodes-layer');
+      nodesLayer.innerHTML = filtered.map(s => `
+        <button class="orbit-node" style="left:${s.x}%;top:${s.y}%;" data-soul="${s.id}" type="button">
+          <div class="node-avatar" style="background:${s.grad};">${escapeHTML(s.initials)}</div>
+          <span class="node-label">${escapeHTML(s.name)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('online-count-badge').textContent = `${filtered.length} متصلون`;
+
+      const grid = document.getElementById('soul-grid');
+      grid.innerHTML = filtered.map(s => `
+        <div class="soul-mini-card" data-soul="${s.id}">
+          <div class="soul-mini-top">
+            <div class="avatar-circle sm" style="background:${s.grad};">${escapeHTML(s.initials)}</div>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(s.name)}</div>
+              <div style="font-size:10.5px;color:var(--text-muted);display:flex;align-items:center;gap:3px;">${ICONS.pin}<span>${escapeHTML(s.city)}</span></div>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHTML(s.bio)}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;">
+            <span class="badge-chip">${escapeHTML(s.mood)}</span>
+            <span style="color:var(--gold-300);">${ICONS.wave}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-soul]').forEach(el => {
+        el.addEventListener('click', () => openSoulModal(el.dataset.soul));
+      });
+    }
+
+    function openSoulModal(soulId) {
+      const s = state.souls.find(item => item.id === soulId);
+      if (!s) return;
+      openModal(`
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;">
+          <div class="avatar-circle lg" style="background:${s.grad};">${escapeHTML(s.initials)}</div>
+          <div>
+            <div style="font-size:17px;font-weight:800;">${escapeHTML(s.name)}</div>
+            <div style="font-size:12px;color:var(--gold-300);display:flex;align-items:center;justify-content:center;gap:4px;">${ICONS.pin}<span>${escapeHTML(s.city)} • ${escapeHTML(s.mood)}</span></div>
+          </div>
+          <p style="font-size:13px;color:var(--text-secondary);">${escapeHTML(s.bio)}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:4px;">
+            <button class="btn-glass" id="modal-wave-btn">${ICONS.wave}<span>إرسال تحية</span></button>
+            <button class="btn-gold" id="modal-chat-btn">${ICONS.messages}<span>بدء محادثة</span></button>
+          </div>
+        </div>
+      `);
+      document.getElementById('modal-wave-btn').addEventListener('click', () => {
+        state.profile.stars += 5;
+        renderProfile();
+        closeModal();
+        showToast(`أرسلت تحية إلى ${s.name}`, 'wave');
+      });
+      document.getElementById('modal-chat-btn').addEventListener('click', () => {
+        let chat = state.chats.find(c => c.id === s.id);
+        if (!chat) {
+          chat = {
+            id: s.id,
+            name: s.name,
+            initials: s.initials,
+            isOfficial: false,
+            verified: false,
+            status: 'متصل الآن',
+            unread: 0,
+            grad: s.grad,
+            messages: [{ from: 'them', text: `أهلاً ${state.profile.name}! سعدت بتواصلك من المدار.`, time: currentTimeStr() }]
+          };
+          state.chats.splice(1, 0, chat);
+        }
+        closeModal();
+        switchTab('messages');
+        openChat(chat.id);
+      });
+    }
+
+    function triggerOrbitScan() {
+      const stage = document.getElementById('orbit-stage');
+      stage.classList.add('scanning');
+      showToast('جارٍ مسح المدار للبحث عن أرواح متناغمة...', 'radar');
+      setTimeout(() => {
+        state.souls.forEach(s => {
+          s.x = Math.min(84, Math.max(16, s.x + (Math.random() * 14 - 7)));
+          s.y = Math.min(86, Math.max(14, s.y + (Math.random() * 14 - 7)));
+        });
+        stage.classList.remove('scanning');
+        renderPlanet();
+        showToast('تم تحديث مواقع المدار بنجاح', 'sparkles');
+      }, 900);
+    }
+
+    /* =====================================================================
+       تبويب 2: حفلة (الغرف الصوتية المباشرة)
+       ===================================================================== */
+    function renderParty() {
+      const filters = [
+        { id: 'الكل', icon: 'sparkles' },
+        { id: 'موسيقى', icon: 'music' },
+        { id: 'سوالف', icon: 'coffee' },
+        { id: 'ألعاب', icon: 'game' }
+      ];
+      const row = document.getElementById('room-filter-row');
+      row.innerHTML = filters.map(f => `
+        <button class="filter-pill ${state.roomFilter === f.id ? 'active' : ''}" data-rf="${f.id}">
+          ${ICONS[f.icon]}
+          <span>${f.id}</span>
+        </button>
+      `).join('');
+      row.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.roomFilter = btn.dataset.rf;
+          renderParty();
+        });
+      });
+
+      const list = state.roomFilter === 'الكل'
+        ? state.rooms
+        : state.rooms.filter(r => r.category === state.roomFilter);
+
+      const container = document.getElementById('rooms-list');
+      container.innerHTML = list.map(r => `
+        <div class="glass-card room-card" data-room="${r.id}">
+          <div class="room-top">
+            <div style="min-width:0;">
+              <div class="room-title">${escapeHTML(r.title)}</div>
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;display:flex;align-items:center;gap:5px;">
+                <span style="color:var(--gold-300);">${ICONS.crown}</span>
+                <span>المضيف: ${escapeHTML(r.host)} • ${escapeHTML(r.category)}</span>
+              </div>
+            </div>
+            <span class="live-pill">
+              <span class="live-bars"><span></span><span></span><span></span></span>
+              مباشر
+            </span>
+          </div>
+          <div class="room-footer">
+            <div class="avatar-stack">
+              ${r.speakers.map(sp => `<div class="avatar-circle sm" style="background:${sp.grad};">${escapeHTML(sp.initials)}</div>`).join('')}
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--text-secondary);">
+              <span style="display:flex;align-items:center;gap:4px;">${ICONS.headphones}<span>${r.listeners}</span></span>
+              <span style="display:flex;align-items:center;gap:4px;color:var(--gold-300);">${ICONS.gift}<span>${r.gifts}</span></span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.room-card').forEach(card => {
+        card.addEventListener('click', () => openRoomModal(card.dataset.room));
+      });
+    }
+
+    function openRoomModal(roomId) {
+      const r = state.rooms.find(item => item.id === roomId);
+      if (!r) return;
+      state.activeRoomId = roomId;
+      openModal(`
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:15px;font-weight:800;">${escapeHTML(r.title)}</div>
+          <span class="live-pill">${ICONS.users}<span>${r.listeners}</span></span>
+        </div>
+        <div class="speaker-grid">
+          ${r.speakers.map(sp => `
+            <div class="speaker-seat">
+              <div class="speaker-ring ${sp.speaking ? 'speaking' : ''}">
+                <div class="avatar-circle" style="width:52px;height:52px;background:${sp.grad};">${escapeHTML(sp.initials)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:3px;">
+                ${sp.isHost ? `<span style="color:var(--gold-300);">${ICONS.crown}</span>` : ''}
+                <span>${escapeHTML(sp.name)}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="background:rgba(255,255,255,0.035);border:1px solid var(--border-subtle);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;max-height:110px;overflow-y:auto;" id="room-log-box">
+          ${r.log.map(line => `<div style="font-size:12px;color:var(--text-secondary);">${escapeHTML(line)}</div>`).join('')}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <button class="btn-glass" id="room-mic-btn">${state.roomMicOn ? ICONS.mic : ICONS.micOff}<span>${state.roomMicOn ? 'الميكروفون' : 'مكتوم'}</span></button>
+          <button class="btn-gold" id="room-gift-btn">${ICONS.gift}<span>هدية</span></button>
+          <button class="btn-glass" id="room-leave-btn">${ICONS.logout}<span>مغادرة</span></button>
+        </div>
+      `);
+      document.getElementById('room-mic-btn').addEventListener('click', () => {
+        state.roomMicOn = !state.roomMicOn;
+        openRoomModal(roomId);
+      });
+      document.getElementById('room-gift-btn').addEventListener('click', () => {
+        r.gifts += 1;
+        state.profile.stars = Math.max(0, state.profile.stars - 5);
+        r.log.push(`أرسل ${state.profile.name} هدية نجمة ذهبية إلى الغرفة`);
+        renderParty();
+        renderProfile();
+        openRoomModal(roomId);
+        showToast('أرسلت هدية ذهبية داخل الغرفة', 'gift');
+      });
+      document.getElementById('room-leave-btn').addEventListener('click', () => {
+        state.activeRoomId = null;
+        closeModal();
+      });
+    }
+
+    function openNewRoomModal() {
+      openModal(`
+        <h3 class="section-title">${ICONS.mic}<span>إنشاء غرفة حفلة جديدة</span></h3>
+        <input class="text-input" id="new-room-title" placeholder="عنوان الغرفة..." />
+        <div class="pill-row" id="new-room-cats">
+          ${['موسيقى', 'سوالف', 'ألعاب'].map((c, i) => `<button class="filter-pill ${i === 0 ? 'active' : ''}" data-cat="${c}" type="button">${c}</button>`).join('')}
+        </div>
+        <button class="btn-gold" id="confirm-create-room" style="width:100%;">${ICONS.sparkles}<span>إطلاق الغرفة الآن</span></button>
+      `);
+      let chosen = 'موسيقى';
+      document.querySelectorAll('#new-room-cats .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#new-room-cats .filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          chosen = btn.dataset.cat;
+        });
+      });
+      document.getElementById('confirm-create-room').addEventListener('click', () => {
+        const title = document.getElementById('new-room-title').value.trim();
+        if (!title) { showToast('اكتب عنوان الغرفة أولاً', 'feather'); return; }
+        const newRoom = {
+          id: 'r_' + Date.now(),
+          title,
+          category: chosen,
+          host: state.profile.name,
+          listeners: 1,
+          gifts: 0,
+          speakers: [{ name: state.profile.name, initials: state.profile.initials, isHost: true, speaking: true, grad: 'linear-gradient(135deg,#c89b3c,#6d28d9)' }],
+          log: ['تم إنشاء الغرفة بنجاح، بانتظار انضمام الأصدقاء']
+        };
+        state.rooms.unshift(newRoom);
+        renderParty();
+        closeModal();
+        showToast('تم إطلاق غرفتك المباشرة', 'party');
+      });
+    }
+
+    /* =====================================================================
+       تبويب 3: المنشورات
+       ===================================================================== */
+    function renderFeed() {
+      document.getElementById('feed-compose-avatar').textContent = state.profile.initials;
+      const list = document.getElementById('feed-list');
+      list.innerHTML = state.posts.map(p => `
+        <article class="glass-card post-card ${p.isOfficial ? 'gold-tint' : ''}">
+          <div class="post-head">
+            <div class="post-author">
+              <div class="avatar-circle sm" style="background:linear-gradient(135deg,#6d28d9,#2563eb);">
+                ${p.isOfficial ? `<img src="${OFFICIAL_LOGO_SRC}" alt="سول شات الرسمي" />` : escapeHTML(p.author.slice(0, 2))}
+              </div>
+              <div>
+                <div class="post-author-name">
+                  <span>${escapeHTML(p.author)}</span>
+                  ${p.isOfficial ? ICONS.verified : ''}
+                </div>
+                <div class="post-meta">${escapeHTML(p.handle)} • ${escapeHTML(p.time)}</div>
+              </div>
+            </div>
+            <span class="badge-chip ${p.isOfficial ? 'gold' : ''}">${ICONS.flame}<span>${escapeHTML(p.mood)}</span></span>
+          </div>
+          <p class="post-body">${escapeHTML(p.body)}</p>
+          ${p.bannerLabel ? `
+            <div class="post-media-banner" style="background:${p.bannerGrad};">
+              <div style="font-size:13px;font-weight:700;color:#fff;">${escapeHTML(p.bannerLabel)}</div>
+              <span style="color:var(--gold-300);">${ICONS.sparkles}</span>
+            </div>
+          ` : ''}
+          <div class="post-actions">
+            <button class="action-btn ${p.liked ? 'liked' : ''}" data-like="${p.id}">
+              ${p.liked ? ICONS.heartFill : ICONS.heart}
+              <span>${p.likes}</span>
+            </button>
+            <button class="action-btn" data-comment="${p.id}">
+              ${ICONS.comment}
+              <span>${p.comments.length}</span>
+            </button>
+            <button class="action-btn ${p.saved ? 'saved' : ''}" data-save="${p.id}">
+              ${ICONS.bookmark}
+              <span>${p.saved ? 'محفوظ' : 'حفظ'}</span>
+            </button>
+            <button class="action-btn" data-share="${p.id}">
+              ${ICONS.share}
+              <span>مشاركة</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      list.querySelectorAll('[data-like]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = state.posts.find(x => x.id === btn.dataset.like);
+          if (!p) return;
+          p.liked = !p.liked;
+          p.likes += p.liked ? 1 : -1;
+          renderFeed();
+        });
+      });
+      list.querySelectorAll('[data-save]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = state.posts.find(x => x.id === btn.dataset.save);
+          if (!p) return;
+          p.saved = !p.saved;
+          renderFeed();
+          showToast(p.saved ? 'تم حفظ المنشور' : 'تمت إزالة الحفظ', 'bookmark');
+        });
+      });
+      list.querySelectorAll('[data-comment]').forEach(btn => {
+        btn.addEventListener('click', () => openCommentsModal(btn.dataset.comment));
+      });
+      list.querySelectorAll('[data-share]').forEach(btn => {
+        btn.addEventListener('click', () => showToast('تم نسخ رابط المنشور للمشاركة', 'share'));
+      });
+    }
+
+    function openComposerModal() {
+      openModal(`
+        <h3 class="section-title">${ICONS.feather}<span>منشور جديد</span></h3>
+        <textarea class="text-area" id="composer-text" rows="4" placeholder="اكتب خاطرة أو فكرة أو اقتراحاً لمجتمع سول شات..."></textarea>
+        <div class="pill-row" id="composer-moods">
+          ${['سهرة', 'موسيقى', 'فكرة', 'صورة'].map((m, i) => `<button class="filter-pill ${i === 0 ? 'active' : ''}" data-mood="${m}" type="button">${m}</button>`).join('')}
+        </div>
+        <button class="btn-gold" id="btn-publish-post" style="width:100%;">${ICONS.send}<span>نشر الآن</span></button>
+      `);
+      let mood = 'سهرة';
+      document.querySelectorAll('#composer-moods .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#composer-moods .filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          mood = btn.dataset.mood;
+        });
+      });
+      document.getElementById('btn-publish-post').addEventListener('click', () => {
+        const text = document.getElementById('composer-text').value.trim();
+        if (!text) { showToast('اكتب محتوى المنشور أولاً', 'feather'); return; }
+        state.posts.unshift({
+          id: 'p_' + Date.now(),
+          author: state.profile.name,
+          handle: state.profile.handle,
+          isOfficial: false,
+          time: 'الآن',
+          mood,
+          body: text,
+          bannerGrad: '',
+          bannerLabel: '',
+          likes: 0,
+          liked: false,
+          saved: false,
+          comments: []
+        });
+        state.profile.stars += 10;
+        renderFeed();
+        renderProfile();
+        closeModal();
+        showToast('تم نشر منشورك بنجاح', 'sparkles');
+      });
+    }
+
+    function openCommentsModal(postId) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p) return;
+      openModal(`
+        <h3 class="section-title">${ICONS.comment}<span>التعليقات (${p.comments.length})</span></h3>
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;">
+          ${p.comments.length ? p.comments.map(c => `
+            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);border-radius:12px;padding:9px 11px;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--gold-300);">${escapeHTML(c.author)}</div>
+              <div style="font-size:12.5px;color:var(--text-primary);margin-top:2px;">${escapeHTML(c.text)}</div>
+            </div>
+          `).join('') : `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:14px;">لا توجد تعليقات بعد. كن أول من يشارك!</div>`}
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input class="text-input" id="comment-input" placeholder="أضف تعليقك..." />
+          <button class="btn-gold" id="btn-send-comment" style="padding:0 14px;">${ICONS.send}</button>
+        </div>
+      `);
+      document.getElementById('btn-send-comment').addEventListener('click', () => {
+        const val = document.getElementById('comment-input').value.trim();
+        if (!val) return;
+        p.comments.push({ author: state.profile.name, text: val });
+        renderFeed();
+        openCommentsModal(postId);
+      });
+    }
+
+    /* =====================================================================
+       تبويب 4: رسائل (بما فيها «سول شات الرسمي»)
+       ===================================================================== */
+    function renderChats() {
+      const list = document.getElementById('chats-list');
+      list.innerHTML = state.chats.map(c => {
+        const last = c.messages[c.messages.length - 1];
+        return `
+          <div class="chat-list-item ${c.isOfficial ? 'official' : ''}" data-chat="${c.id}">
+            <div class="avatar-circle" style="background:${c.grad};">
+              ${c.isOfficial ? `<img src="${OFFICIAL_LOGO_SRC}" alt="سول شات الرسمي" />` : escapeHTML(c.initials || c.name.slice(0, 2))}
+            </div>
+            <div class="chat-list-body">
+              <div class="chat-list-top">
+                <span class="chat-name">
+                  <span>${escapeHTML(c.name)}</span>
+                  ${c.verified ? ICONS.verified : ''}
+                </span>
+                <span class="chat-time">${last ? escapeHTML(last.time) : ''}</span>
+              </div>
+              <div class="chat-preview">${last ? escapeHTML(last.text) : 'ابدأ المحادثة الآن'}</div>
+            </div>
+            ${c.unread ? `<span class="unread-pill">${c.unread}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.chat-list-item').forEach(item => {
+        item.addEventListener('click', () => openChat(item.dataset.chat));
+      });
+    }
+
+    function openChat(chatId) {
+      const c = state.chats.find(x => x.id === chatId);
+      if (!c) return;
+      state.activeChatId = chatId;
+      c.unread = 0;
+      renderChats();
+      renderBottomNav();
+
+      const avatar = document.getElementById('chat-drawer-avatar');
+      avatar.style.background = c.grad;
+      avatar.innerHTML = c.isOfficial
+        ? `<img src="${OFFICIAL_LOGO_SRC}" alt="سول شات الرسمي" />`
+        : escapeHTML(c.initials || c.name.slice(0, 2));
+
+      document.getElementById('chat-drawer-name').innerHTML = `${escapeHTML(c.name)}${c.verified ? ICONS.verified : ''}`;
+      document.getElementById('chat-drawer-status').textContent = c.status;
+
+      renderChatMessages(c);
+      const chips = ['مساء الخير', 'كيف حالك؟', 'لنلتقي في غرفة حفلة', 'أعجبني التصميم الجديد'];
+      const chipsBox = document.getElementById('chat-quick-chips');
+      chipsBox.innerHTML = chips.map(t => `<button class="filter-pill" style="font-size:11px;padding:5px 10px;" data-quick="${escapeHTML(t)}">${escapeHTML(t)}</button>`).join('');
+      chipsBox.querySelectorAll('[data-quick]').forEach(btn => {
+        btn.addEventListener('click', () => sendChatMessage(btn.dataset.quick));
+      });
+
+      document.getElementById('chat-drawer').classList.add('open');
+    }
+
+    function renderChatMessages(c) {
+      const box = document.getElementById('chat-messages-list');
+      box.innerHTML = c.messages.map(m => `
+        <div class="msg-bubble ${m.from === 'me' ? 'outgoing' : 'incoming'}">
+          <div>${escapeHTML(m.text)}</div>
+          <div class="msg-time">
+            <span>${escapeHTML(m.time)}</span>
+            ${m.from === 'me' ? `<span style="color:var(--gold-300);">${ICONS.checkDouble}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendChatMessage(textOverride) {
+      const input = document.getElementById('chat-input');
+      const text = (typeof textOverride === 'string' ? textOverride : input.value).trim();
+      if (!text || !state.activeChatId) return;
+      const c = state.chats.find(x => x.id === state.activeChatId);
+      if (!c) return;
+      c.messages.push({ from: 'me', text, time: currentTimeStr() });
+      input.value = '';
+      renderChatMessages(c);
+      renderChats();
+
+      setTimeout(() => {
+        const reply = c.isOfficial
+          ? 'شكراً لتواصلك مع فريق سول شات الرسمي. يسعدنا دعمك في أي وقت.'
+          : 'وصلت رسالتك، حديث جميل! نراكم قريباً في سهرة المساء.';
+        c.messages.push({ from: 'them', text: reply, time: currentTimeStr() });
+        if (state.activeChatId === c.id) renderChatMessages(c);
+        renderChats();
+      }, 650);
+    }
+
+    /* =====================================================================
+       تبويب 5: أنت (الملف الشخصي + الإعدادات + مكتبة 50 SVG)
+       ===================================================================== */
+    function renderProfile() {
+      document.getElementById('profile-avatar').textContent = state.profile.initials;
+      document.getElementById('profile-name-disp').textContent = state.profile.name;
+      document.getElementById('profile-verified-slot').innerHTML = ICONS.verified;
+      document.getElementById('profile-handle-disp').textContent = `${state.profile.handle} • ${state.profile.city}`;
+      document.getElementById('profile-bio-disp').textContent = state.profile.bio;
+
+      document.getElementById('profile-badges-row').innerHTML = `
+        <span class="badge-chip gold">${ICONS.gem}<span>عضوية مخملية</span></span>
+        <span class="badge-chip blue">${ICONS.moon}<span>ليلي داكن</span></span>
+      `;
+
+      const stats = [
+        { val: state.souls.length, lbl: 'في المدار' },
+        { val: state.profile.stars, lbl: 'النجوم' },
+        { val: state.rooms.length, lbl: 'الغرف' },
+        { val: state.posts.length, lbl: 'المنشورات' }
+      ];
+      document.getElementById('profile-stats-grid').innerHTML = stats.map(s => `
+        <div class="stat-box">
+          <span class="stat-val">${s.val}</span>
+          <span class="stat-lbl">${s.lbl}</span>
+        </div>
+      `).join('');
+
+      const settingsList = document.getElementById('settings-list');
+      settingsList.innerHTML = `
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-icon-wrap">${ICONS.moon}</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;">توهّج المخمل الليلي</div>
+              <div style="font-size:11px;color:var(--text-muted);">إضاءة بنفسجية وزرقاء ناعمة</div>
+            </div>
+          </div>
+          <button class="toggle-switch ${state.settings.velvetGlow ? 'on' : ''}" data-toggle="velvetGlow"><span class="toggle-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-icon-wrap">${ICONS.bell}</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;">تنبيهات الرسائل والمدار</div>
+              <div style="font-size:11px;color:var(--text-muted);">إشعار فوري عند وصول تحية</div>
+            </div>
+          </div>
+          <button class="toggle-switch ${state.settings.pushNotifs ? 'on' : ''}" data-toggle="pushNotifs"><span class="toggle-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-icon-wrap">${ICONS.shield}</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;">وضع التخفي الهادئ</div>
+              <div style="font-size:11px;color:var(--text-muted);">إخفاء آخر ظهور عن غير الأصدقاء</div>
+            </div>
+          </div>
+          <button class="toggle-switch ${state.settings.ghostMode ? 'on' : ''}" data-toggle="ghostMode"><span class="toggle-knob"></span></button>
+        </div>
+        <div class="setting-row" style="cursor:pointer;" id="row-supabase-config">
+          <div class="setting-info">
+            <div class="setting-icon-wrap" style="color:var(--gold-300);border-color:var(--border-gold);">${ICONS.database}</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;">ربط Supabase المباشر</div>
+              <div style="font-size:11px;color:var(--gold-300);">${state.supabaseConnected ? 'متصل بنجاح بمشروعك' : 'رابط المشروع ومفتاح sb_publishable_ فقط'}</div>
+            </div>
+          </div>
+          <span class="badge-chip gold">${state.supabaseConnected ? 'نشط' : 'إعداد'}</span>
+        </div>
+      `;
+
+      settingsList.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.toggle;
+          state.settings[k] = !state.settings[k];
+          renderProfile();
+          showToast('تم حفظ التفضيل', 'settings');
+        });
+      });
+      document.getElementById('row-supabase-config').addEventListener('click', openSupabaseModal);
+
+      // Render 50 custom SVG icons showcase
+      const grid = document.getElementById('svg-library-grid');
+      const keys = Object.keys(ICONS);
+      grid.innerHTML = keys.map(k => `
+        <div class="svg-tile" title="${k}">
+          ${ICONS[k]}
+          <span>${k}</span>
+        </div>
+      `).join('');
+      grid.style.display = state.iconsExpanded ? 'grid' : 'none';
+      document.getElementById('btn-toggle-icons-grid').innerHTML = `${ICONS.star}<span>${state.iconsExpanded ? 'إخفاء الأيقونات الـ 50' : 'عرض جميع الأيقونات الـ 50'}</span>`;
+    }
+
+    function openEditProfileModal() {
+      openModal(`
+        <h3 class="section-title">${ICONS.settings}<span>تعديل الملف الشخصي</span></h3>
+        <input class="text-input" id="edit-name" value="${escapeHTML(state.profile.name)}" placeholder="الاسم" />
+        <input class="text-input" id="edit-city" value="${escapeHTML(state.profile.city)}" placeholder="المدينة" />
+        <textarea class="text-area" id="edit-bio" rows="3" placeholder="نبذة عنك...">${escapeHTML(state.profile.bio)}</textarea>
+        <button class="btn-gold" id="save-profile-btn" style="width:100%;">${ICONS.sparkles}<span>حفظ التعديلات</span></button>
+      `);
+      document.getElementById('save-profile-btn').addEventListener('click', () => {
+        const name = document.getElementById('edit-name').value.trim();
+        if (name) {
+          state.profile.name = name;
+          state.profile.initials = name.slice(0, 2);
+        }
+        state.profile.city = document.getElementById('edit-city').value.trim() || state.profile.city;
+        state.profile.bio = document.getElementById('edit-bio').value.trim() || state.profile.bio;
+        renderProfile();
+        renderFeed();
+        closeModal();
+        showToast('تم تحديث ملفك الشخصي', 'verified');
+      });
+    }
+
+    function openSupabaseModal() {
+      const savedUrl = safeStorageGet('soulchat_sb_url') || SUPABASE_CONFIG.url || '';
+      const savedKey = safeStorageGet('soulchat_sb_key') || SUPABASE_CONFIG.publishableKey || '';
+      const sqlSnippet = `create table if not exists public.posts (
+  id uuid default gen_random_uuid() primary key,
+  author text not null,
+  body text not null,
+  mood text default 'سهرة',
+  likes int default 0,
+  created_at timestamptz default now()
+);`;
+      openModal(`
+        <h3 class="section-title">${ICONS.database}<span>ربط مشروع Supabase</span></h3>
+        <p style="font-size:12px;color:var(--text-secondary);">جاهز للصق في StackBlitz: أدخل رابط المشروع ومفتاح <code>sb_publishable_...</code> العام فقط، ولا تستخدم مفتاح service_role إطلاقاً.</p>
+        <input class="text-input" id="sb-url-input" dir="ltr" value="${escapeHTML(savedUrl)}" placeholder="https://your-project.supabase.co" />
+        <input class="text-input" id="sb-key-input" dir="ltr" value="${escapeHTML(savedKey)}" placeholder="sb_publishable_xxxxxxxxxxxx" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn-gold" id="btn-sb-connect">${ICONS.database}<span>حفظ وتفعيل</span></button>
+          <button class="btn-glass" id="btn-sb-reset">${ICONS.refresh}<span>وضع المعاينة</span></button>
+        </div>
+        <div class="section-head" style="margin-top:4px;">
+          <span style="font-size:11.5px;color:var(--gold-300);font-weight:700;">مخطط SQL اختياري</span>
+          <button class="action-btn" id="btn-copy-sql">${ICONS.copy}<span>نسخ</span></button>
+        </div>
+        <div class="code-box">${escapeHTML(sqlSnippet)}</div>
+      `);
+      document.getElementById('btn-sb-connect').addEventListener('click', () => {
+        const u = document.getElementById('sb-url-input').value.trim();
+        const k = document.getElementById('sb-key-input').value.trim();
+        if (initSupabase(u, k)) {
+          renderProfile();
+          closeModal();
+        }
+      });
+      document.getElementById('btn-sb-reset').addEventListener('click', () => {
+        safeStorageSet('soulchat_sb_url', '');
+        safeStorageSet('soulchat_sb_key', '');
+        state.supabaseClient = null;
+        state.supabaseConnected = false;
+        updateHeaderStatus();
+        renderProfile();
+        closeModal();
+        showToast('تم العودة إلى وضع المعاينة', 'moon');
+      });
+      document.getElementById('btn-copy-sql').addEventListener('click', () => copyTextSafe(sqlSnippet));
+    }
+
+    /* =====================================================================
+       أحداث الترويسة والنوافذ
+       ===================================================================== */
+    function bindGlobalEvents() {
+      document.getElementById('modal-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      document.getElementById('btn-orbit-scan').addEventListener('click', triggerOrbitScan);
+      document.getElementById('orbit-core-btn').addEventListener('click', triggerOrbitScan);
+
+      document.getElementById('btn-instant-match').addEventListener('click', () => {
+        const pick = state.souls[Math.floor(Math.random() * state.souls.length)];
+        openSoulModal(pick.id);
+      });
+
+      document.getElementById('btn-new-room').addEventListener('click', openNewRoomModal);
+      document.getElementById('btn-open-composer').addEventListener('click', openComposerModal);
+      document.getElementById('btn-edit-profile').addEventListener('click', openEditProfileModal);
+      document.getElementById('btn-supabase-shortcut').addEventListener('click', openSupabaseModal);
+
+      document.getElementById('btn-toggle-icons-grid').addEventListener('click', () => {
+        state.iconsExpanded = !state.iconsExpanded;
+        renderProfile();
+      });
+
+      document.getElementById('btn-search-open').addEventListener('click', () => {
+        openModal(`
+          <h3 class="section-title">${ICONS.search}<span>البحث في سول شات</span></h3>
+          <input class="text-input" id="global-search-input" placeholder="ابحث عن شخص أو غرفة..." />
+          <div id="global-search-results" style="display:flex;flex-direction:column;gap:8px;"></div>
+        `);
+        const renderResults = (q) => {
+          const box = document.getElementById('global-search-results');
+          const query = q.trim();
+          const matchedSouls = state.souls.filter(s => !query || s.name.includes(query) || s.city.includes(query));
+          const matchedRooms = state.rooms.filter(r => !query || r.title.includes(query));
+          box.innerHTML = [
+            ...matchedSouls.slice(0, 4).map(s => `<button class="btn-glass" style="justify-content:flex-start;" data-qs="${s.id}">${ICONS.profile}<span>${escapeHTML(s.name)} • ${escapeHTML(s.city)}</span></button>`),
+            ...matchedRooms.slice(0, 3).map(r => `<button class="btn-glass" style="justify-content:flex-start;" data-qr="${r.id}">${ICONS.party}<span>${escapeHTML(r.title)}</span></button>`)
+          ].join('') || `<div style="font-size:12px;color:var(--text-muted);text-align:center;">لا توجد نتائج مطابقة</div>`;
+          box.querySelectorAll('[data-qs]').forEach(b => b.addEventListener('click', () => openSoulModal(b.dataset.qs)));
+          box.querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => openRoomModal(b.dataset.qr)));
+        };
+        renderResults('');
+        document.getElementById('global-search-input').addEventListener('input', e => renderResults(e.target.value));
+      });
+
+      document.getElementById('btn-notif-open').addEventListener('click', () => {
+        state.notifUnread = false;
+        const dot = document.getElementById('notif-dot');
+        if (dot) dot.style.display = 'none';
+        openModal(`
+          <h3 class="section-title">${ICONS.bell}<span>الإشعارات</span></h3>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            ${state.notifications.map(n => `
+              <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);">
+                <div class="setting-icon-wrap">${ICONS[n.icon] || ICONS.sparkles}</div>
+                <div>
+                  <div style="font-size:12.5px;font-weight:700;">${escapeHTML(n.title)}</div>
+                  <div style="font-size:11px;color:var(--text-secondary);">${escapeHTML(n.desc)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `);
+      });
+
+      document.getElementById('btn-chat-back').addEventListener('click', () => {
+        document.getElementById('chat-drawer').classList.remove('open');
+        state.activeChatId = null;
+      });
+      document.getElementById('btn-chat-send').addEventListener('click', () => sendChatMessage());
+      document.getElementById('chat-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') sendChatMessage();
+      });
+      document.getElementById('btn-chat-attach').addEventListener('click', () => showToast('ميزة إرفاق الوسائط متاحة بعد ربط Supabase Storage', 'image'));
+      document.getElementById('btn-chat-call').addEventListener('click', () => showToast('بدء اتصال صوتي مشفر (معاينة)', 'phone'));
+      document.getElementById('btn-chat-more').addEventListener('click', () => showToast('خيارات المحادثة جاهزة', 'shield'));
+    }
+
+    /* =====================================================================
+       تشغيل التطبيق
+       ===================================================================== */
+    function boot() {
+      initChrome();
+      renderPlanet();
+      renderParty();
+      renderFeed();
+      renderChats();
+      renderProfile();
+      bindGlobalEvents();
+
+      const bootUrl = safeStorageGet('soulchat_sb_url') || SUPABASE_CONFIG.url;
+      const bootKey = safeStorageGet('soulchat_sb_key') || SUPABASE_CONFIG.publishableKey;
+      if (bootUrl && bootKey) initSupabase(bootUrl, bootKey);
+    }
+
+    window.addEventListener('DOMContentLoaded', boot);
+  </script>
+</body>
+</html>
